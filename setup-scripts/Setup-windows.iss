@@ -8,6 +8,9 @@
   #define MyAppFileVersion "0.0.0.0"
 #endif
 #define MyAppPublisher "oop7"
+#ifndef MyAppCopyright
+#define MyAppCopyright "Copyright (c) 2024-2026 oop7"
+#endif
 #define MyAppURL "https://github.com/oop7/YTSage/"
 #ifndef MyAppExeName
   #define MyAppExeName "YTSage.exe"
@@ -25,6 +28,12 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 VersionInfoVersion={#MyAppFileVersion}
 VersionInfoTextVersion={#MyAppVersion}
+VersionInfoCompany={#MyAppPublisher}
+VersionInfoCopyright={#MyAppCopyright}
+VersionInfoDescription=YTSage Installer
+VersionInfoProductName={#MyAppName}
+VersionInfoProductVersion={#MyAppFileVersion}
+VersionInfoProductTextVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
