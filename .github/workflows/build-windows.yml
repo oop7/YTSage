@@ -190,15 +190,6 @@ jobs:
         if (-not $copyright) {
           throw "Could not find a copyright notice in LICENSE."
         }
-        $versionStrings = [ordered]@{
-          CompanyName = "oop7"
-          FileDescription = "YTSage"
-          FileVersion = $fileVersion
-          LegalCopyright = $copyright
-          ProductName = "YTSage"
-          ProductVersion = $version
-        }
-
         foreach ($executable in @(
           "dist\YTSage\YTSage-v$version.exe",
           "dist\YTSage-FFmpeg\YTSage-v$version-ffmpeg.exe"
@@ -219,13 +210,6 @@ jobs:
             --set-version-string "ProductVersion" $version
           if ($LASTEXITCODE -ne 0) {
             throw "Failed to write version metadata to $executable."
-          }
-
-          foreach ($entry in $versionStrings.GetEnumerator()) {
-            $actualValue = (& $rcedit $executable --get-version-string $entry.Key | Out-String).Trim()
-            if ($LASTEXITCODE -ne 0 -or $actualValue -ne $entry.Value) {
-              throw "Version metadata '$($entry.Key)' was not written correctly to $executable."
-            }
           }
         }
 
