@@ -1,6 +1,9 @@
 name: Build Windows Release
 
 on:
+  push:
+    branches:
+      - experiment/nuitka
   workflow_dispatch:
     inputs:
       version:
@@ -34,9 +37,11 @@ jobs:
 
     - name: Get version
       id: get_version
+      env:
+        VERSION_INPUT: ${{ inputs.version || github.event.inputs.version || '5.7.5-beta.2' }}
       shell: powershell
       run: |
-        $version = "${{ inputs.version || github.event.inputs.version }}"
+        $version = $env:VERSION_INPUT
         if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+([a-zA-Z][0-9A-Za-z.-]*|[-.][0-9A-Za-z.-]+)?$') {
           throw "Invalid version '$version'. Expected semantic version format such as 1.2.3 or 1.2.3b2."
         }
@@ -53,38 +58,121 @@ jobs:
       with:
         enable-cache: true
 
-    - name: Create virtual environment and install dependencies
+    - name: Install application and Nuitka
       shell: powershell
       run: |
         uv venv venv
         .\venv\Scripts\Activate.ps1
-        uv pip install . cx_Freeze
+        uv pip install . nuitka
 
     - name: Prepare build variables
+      env:
+        VERSION: ${{ steps.get_version.outputs.VERSION }}
       shell: powershell
       run: |
-        $version = "${{ steps.get_version.outputs.VERSION }}"
-        echo "VERSION=$version" >> $env:GITHUB_ENV
-        Write-Host "Prepared build variables for version: $version"
+        $version = $env:VERSION
+        $fileVersion = [regex]::Match($version, '^\d+\.\d+\.\d+').Value + ".0"
+        $copyright = (Get-Content "LICENSE" | Where-Object { $_ -match '^Copyright \(c\) ' } | Select-Object -First 1)
+        if (-not $copyright) {
+          throw "Could not find a copyright notice in LICENSE."
+        }
 
-    - name: Build Standard Version (ZIP)
+        "VERSION=$version" >> $env:GITHUB_ENV
+        "FILE_VERSION=$fileVersion" >> $env:GITHUB_ENV
+        "COPYRIGHT=$copyright" >> $env:GITHUB_ENV
+        Write-Host "Prepared Nuitka build metadata for version $version ($fileVersion)."
+
+    - name: Build Standard Version
       shell: powershell
       run: |
         .\venv\Scripts\Activate.ps1
         $version = "$env:VERSION"
-        Write-Host "Building Standard Version v$version ..."
-
-        # Clean previous build artifacts
-        if (Test-Path "build\exe.*") { Remove-Item "build\exe.*" -Recurse -Force }
-        if (Test-Path "build\bdist.*") { Remove-Item "build\bdist.*" -Recurse -Force }
         if (Test-Path "dist") { Remove-Item "dist" -Recurse -Force }
 
-        # Build executable using setup script with extra optimization
-        python -OO setup-scripts\setup_cxfreeze.py build_exe --build-exe "dist\YTSage"
+        python -m nuitka `
+          --standalone `
+          --msvc=latest `
+          --assume-yes-for-downloads `
+          --enable-plugin=pyside6 `
+          --windows-console-mode=disable `
+          --windows-icon-from-ico=branding/icons/YTSage.ico `
+          --output-dir=dist `
+          --output-filename=YTSage.exe `
+          --company-name=oop7 `
+          --product-name=YTSage `
+          --file-description="YTSage - YouTube video downloader" `
+          --copyright="$env:COPYRIGHT" `
+          --file-version="$env:FILE_VERSION" `
+          --product-version="$env:FILE_VERSION" `
+          --include-package-data=ytsage `
+          --include-data-dir=ytsage/assets=assets `
+          setup-scripts/ytsage_entry.py
 
-    - name: Trim Standard build
-      shell: powershell
-      run: .\setup-scripts\trim-build.ps1 -DistDir "dist\YTSage"
+        if ($LASTEXITCODE -ne 0) {
+          throw "Nuitka standalone build failed."
+        }
+
+        $compiledDist = "dist\ytsage_entry.dist"
+        $standardDist = "dist\YTSage"
+        $compiledExe = Join-Path $compiledDist "YTSage.exe"
+        if (-not (Test-Path $compiledExe)) {
+          throw "Nuitka did not produce $compiledExe."
+        }
+        if (-not (Test-Path (Join-Path $compiledDist "assets\Icon\icon.png"))) {
+          throw "Nuitka did not include the application icon asset."
+        }
+        if (-not (Get-ChildItem $compiledDist -Filter "en.json" -Recurse | Select-Object -First 1)) {
+          throw "Nuitka did not include the English localization file."
+        }
+
+        $info = (Get-Item $compiledExe).VersionInfo
+        $expected = @{
+          FileDescription = "YTSage - YouTube video downloader"
+          FileVersion = $env:FILE_VERSION
+          ProductName = "YTSage"
+          ProductVersion = $env:FILE_VERSION
+          LegalCopyright = $env:COPYRIGHT
+          CompanyName = "oop7"
+        }
+        foreach ($field in $expected.Keys) {
+          if ($info.$field -ne $expected[$field]) {
+            throw "Nuitka executable metadata mismatch for $field. Expected '$($expected[$field])', got '$($info.$field)'."
+          }
+        }
+
+        Move-Item -LiteralPath $compiledDist -Destination $standardDist
+        Rename-Item `
+          -LiteralPath (Join-Path $standardDist "YTSage.exe") `
+          -NewName "YTSage-v$version.exe"
+
+        $env:QT_QPA_PLATFORM = "offscreen"
+        $process = Start-Process -FilePath (Join-Path $standardDist "YTSage-v$version.exe") -PassThru
+        try {
+          Start-Sleep -Seconds 20
+          $process.Refresh()
+          if ($process.HasExited) {
+            throw "YTSage exited during the startup smoke test with code $($process.ExitCode)."
+          }
+          $logDir = Join-Path $env:LOCALAPPDATA "YTSage\logs"
+          $allLogs = Join-Path $logDir "ytsage.log"
+          $errorLogs = Join-Path $logDir "ytsage_error.log"
+          if (Test-Path $allLogs) {
+            $logContent = Get-Content $allLogs -Raw
+            if ($logContent -match "Language file not found:.*en\.json") {
+              throw "YTSage could not locate its English localization file."
+            }
+          }
+          if (Test-Path $errorLogs) {
+            $errorContent = Get-Content $errorLogs -Raw
+            if ($errorContent -match "Critical application error") {
+              throw "YTSage logged a critical startup error."
+            }
+          }
+        } finally {
+          if (-not $process.HasExited) {
+            Stop-Process -Id $process.Id -Force
+          }
+        }
 
     - name: Setup FFmpeg for bundle
       shell: powershell
@@ -142,42 +230,30 @@ jobs:
           exit 1
         }
 
-    - name: Build FFmpeg Version (ZIP)
+    - name: Prepare FFmpeg distribution
       shell: powershell
       run: |
-        .\venv\Scripts\Activate.ps1
         $version = "$env:VERSION"
-        Write-Host "Building FFmpeg Version v$version ..."
-
-        # Clean previous build artifacts
-        if (Test-Path "build\exe.*") { Remove-Item "build\exe.*" -Recurse -Force }
-        if (Test-Path "build\bdist.*") { Remove-Item "build\bdist.*" -Recurse -Force }
-
-        # Build executable with FFmpeg using setup script
-        $env:YTSAGE_EXECUTABLE_SUFFIX = "-ffmpeg"
-        python -OO setup-scripts\setup_cxfreeze.py build_exe --build-exe "dist\YTSage-FFmpeg"
-
-        # Copy FFmpeg binaries into dist folder post-build (more reliable than CLI include)
-        # Note: ffplay.exe is excluded as it's not needed by the application
-        if ($env:FFMPEG_PATH) {
-          $destDir = "dist\YTSage-FFmpeg"
-          $ffmpegExe = Join-Path $env:FFMPEG_PATH "ffmpeg.exe"
-          $ffprobeExe = Join-Path $env:FFMPEG_PATH "ffprobe.exe"
-
-          foreach ($file in @($ffmpegExe, $ffprobeExe)) {
-            if (Test-Path $file) {
-              $name = Split-Path $file -Leaf
-              Copy-Item $file -Destination (Join-Path $destDir $name) -Force
-              Write-Host "Copied $name into $destDir"
-            } else {
-              throw "FFmpeg binary not found: $file"
-            }
-          }
+        $standardDist = "dist\YTSage"
+        $ffmpegDist = "dist\YTSage-FFmpeg"
+        if (-not $env:FFMPEG_PATH) {
+          throw "FFMPEG_PATH was not set after downloading FFmpeg."
         }
 
-    - name: Trim FFmpeg build
-      shell: powershell
-      run: .\setup-scripts\trim-build.ps1 -DistDir "dist\YTSage-FFmpeg"
+        New-Item -ItemType Directory -Path $ffmpegDist -Force | Out-Null
+        Copy-Item -Path (Join-Path $standardDist "*") -Destination $ffmpegDist -Recurse -Force
+        Rename-Item `
+          -LiteralPath (Join-Path $ffmpegDist "YTSage-v$version.exe") `
+          -NewName "YTSage-v$version-ffmpeg.exe"
+
+        foreach ($name in @("ffmpeg.exe", "ffprobe.exe")) {
+          $source = Join-Path $env:FFMPEG_PATH $name
+          if (-not (Test-Path $source)) {
+            throw "FFmpeg binary not found: $source"
+          }
+          Copy-Item -LiteralPath $source -Destination (Join-Path $ffmpegDist $name) -Force
+          Write-Host "Copied $name into $ffmpegDist"
+        }
 
     - name: Package and prepare release artifacts (ZIPs)
       shell: powershell
@@ -296,7 +372,17 @@ jobs:
           }
         }
 
+    - name: Upload Windows test artifacts
+      if: github.event_name == 'push'
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: YTSage-Nuitka-Windows-Test
+        path: artifacts/*
+        if-no-files-found: error
+        retention-days: 14
+
     - name: Create draft release
+      if: github.event_name != 'push'
       uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
       with:
         tag_name: v${{ steps.get_version.outputs.VERSION }}
