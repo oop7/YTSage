@@ -179,40 +179,6 @@ jobs:
       shell: powershell
       run: .\setup-scripts\trim-build.ps1 -DistDir "dist\YTSage-FFmpeg"
 
-    - name: Set executable version metadata
-      shell: powershell
-      run: |
-        choco install rcedit --version=2.0.0 --no-progress
-        $rcedit = (Get-Command rcedit.exe -ErrorAction Stop).Source
-        $version = "$env:VERSION"
-        $fileVersion = [regex]::Match($version, '^\d+\.\d+\.\d+').Value + ".0"
-        $copyright = (Get-Content "LICENSE" | Where-Object { $_ -match '^Copyright \(c\) ' } | Select-Object -First 1)
-        if (-not $copyright) {
-          throw "Could not find a copyright notice in LICENSE."
-        }
-        foreach ($executable in @(
-          "dist\YTSage\YTSage-v$version.exe",
-          "dist\YTSage-FFmpeg\YTSage-v$version-ffmpeg.exe"
-        )) {
-          if (-not (Test-Path $executable)) {
-            throw "Executable not found: $executable"
-          }
-
-          & $rcedit $executable `
-            --set-file-version $fileVersion `
-            --set-product-version $fileVersion `
-            --set-version-string "CompanyName" "oop7" `
-            --set-version-string "FileDescription" "YTSage" `
-            --set-version-string "FileVersion" $fileVersion `
-            --set-version-string "LegalCopyright" $copyright `
-            --set-version-string "OriginalFilename" (Split-Path $executable -Leaf) `
-            --set-version-string "ProductName" "YTSage" `
-            --set-version-string "ProductVersion" $version
-          if ($LASTEXITCODE -ne 0) {
-            throw "Failed to write version metadata to $executable."
-          }
-        }
-
     - name: Package and prepare release artifacts (ZIPs)
       shell: powershell
       run: |
