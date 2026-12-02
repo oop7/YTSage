@@ -1,0 +1,175 @@
+name: Nuitka Windows Pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version label for the pilot artifacts (e.g., 5.7.5-beta.2)'
+        required: true
+        type: string
+        default: '5.7.5-beta.2'
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate version
+        id: version
+        env:
+          PILOT_VERSION: ${{ inputs.version }}
+        shell: powershell
+        run: |
+          $version = $env:PILOT_VERSION
+          if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+([a-zA-Z][0-9A-Za-z.-]*|[-.][0-9A-Za-z.-]+)?$') {
+            throw "Invalid version '$version'. Expected a semantic version such as 5.7.5 or 5.7.5-beta.2."
+          }
+          $fileVersion = [regex]::Match($version, '^\d+\.\d+\.\d+').Value + ".0"
+          $copyright = (Get-Content "LICENSE" | Where-Object { $_ -match '^Copyright \(c\) ' } | Select-Object -First 1)
+          if (-not $copyright) {
+            throw "Could not find a copyright notice in LICENSE."
+          }
+          "VERSION=$version" >> $env:GITHUB_OUTPUT
+          "FILE_VERSION=$fileVersion" >> $env:GITHUB_OUTPUT
+          "COPYRIGHT=$copyright" >> $env:GITHUB_OUTPUT
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+
+      - name: Install application and Nuitka
+        shell: powershell
+        run: |
+          uv venv venv
+          .\venv\Scripts\Activate.ps1
+          uv pip install . nuitka
+
+      - name: Build standalone application
+        env:
+          FILE_VERSION: ${{ steps.version.outputs.FILE_VERSION }}
+          COPYRIGHT: ${{ steps.version.outputs.COPYRIGHT }}
+        shell: powershell
+        run: |
+          .\venv\Scripts\Activate.ps1
+          python -m nuitka `
+            --standalone `
+            --msvc=latest `
+            --enable-plugin=pyside6 `
+            --windows-console-mode=disable `
+            --windows-icon-from-ico=branding/icons/YTSage.ico `
+            --output-dir=dist `
+            --output-filename=YTSage.exe `
+            --company-name=oop7 `
+            --product-name=YTSage `
+            --file-description="YTSage - YouTube video downloader" `
+            --copyright="$env:COPYRIGHT" `
+            --file-version="$env:FILE_VERSION" `
+            --product-version="$env:FILE_VERSION" `
+            --include-package-data=ytsage `
+            --include-data-dir=ytsage/assets=assets `
+            setup-scripts/ytsage_entry.py
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Nuitka standalone build failed."
+          }
+          if (-not (Test-Path "dist\YTSage.dist\YTSage.exe")) {
+            throw "Nuitka did not produce dist\YTSage.dist\YTSage.exe."
+          }
+          if (-not (Test-Path "dist\YTSage.dist\assets\Icon\icon.png")) {
+            throw "Nuitka did not include the application icon asset."
+          }
+          if (-not (Get-ChildItem "dist\YTSage.dist" -Filter "en.json" -Recurse | Select-Object -First 1)) {
+            throw "Nuitka did not include the English localization file."
+          }
+
+      - name: Verify executable metadata
+        env:
+          FILE_VERSION: ${{ steps.version.outputs.FILE_VERSION }}
+          COPYRIGHT: ${{ steps.version.outputs.COPYRIGHT }}
+        shell: powershell
+        run: |
+          $exe = Get-Item "dist\YTSage.dist\YTSage.exe"
+          $info = $exe.VersionInfo
+          $expected = @{
+            FileDescription = "YTSage - YouTube video downloader"
+            FileVersion = $env:FILE_VERSION
+            ProductName = "YTSage"
+            ProductVersion = $env:FILE_VERSION
+            LegalCopyright = $env:COPYRIGHT
+            CompanyName = "oop7"
+          }
+
+          foreach ($field in $expected.Keys) {
+            $actual = $info.$field
+            Write-Host "$field = $actual"
+            if ($actual -ne $expected[$field]) {
+              throw "Executable metadata mismatch for $field. Expected '$($expected[$field])', got '$actual'."
+            }
+          }
+
+      - name: Smoke test application startup
+        shell: powershell
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $process = Start-Process -FilePath "dist\YTSage.dist\YTSage.exe" -PassThru
+          try {
+            Start-Sleep -Seconds 20
+            $process.Refresh()
+            if ($process.HasExited) {
+              throw "YTSage exited during the startup smoke test with code $($process.ExitCode)."
+            }
+            $logDir = Join-Path $env:LOCALAPPDATA "YTSage\logs"
+            $allLogs = Join-Path $logDir "ytsage.log"
+            $errorLogs = Join-Path $logDir "ytsage_error.log"
+            if (Test-Path $allLogs) {
+              $logContent = Get-Content $allLogs -Raw
+              if ($logContent -match "Language file not found:.*en\.json") {
+                throw "YTSage could not locate its English localization file."
+              }
+            }
+            if (Test-Path $errorLogs) {
+              $errorContent = Get-Content $errorLogs -Raw
+              if ($errorContent -match "Critical application error") {
+                throw "YTSage logged a critical startup error."
+              }
+            }
+          } finally {
+            if (-not $process.HasExited) {
+              Stop-Process -Id $process.Id -Force
+            }
+          }
+
+      - name: Package pilot artifacts
+        env:
+          VERSION: ${{ steps.version.outputs.VERSION }}
+        shell: powershell
+        run: |
+          $version = $env:VERSION
+          New-Item -ItemType Directory -Path artifacts -Force | Out-Null
+          Compress-Archive `
+            -Path "dist\YTSage.dist\*" `
+            -DestinationPath "artifacts\YTSage-v$version-nuitka-portable.zip" `
+            -CompressionLevel Optimal
+
+      - name: Upload pilot artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: YTSage-Nuitka-Windows-Pilot
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 14
