@@ -82,6 +82,7 @@ jobs:
         mkdir -p dist
         python -m nuitka \
           --standalone \
+          --assume-yes-for-downloads \
           --enable-plugin=pyside6 \
           --include-qt-plugins=multimedia \
           --macos-create-app-bundle \
@@ -90,7 +91,7 @@ jobs:
           --macos-app-version="$VERSION" \
           --product-name=YTSage \
           --output-dir=dist \
-          --output-filename=YTSage \
+          --output-filename=YTSageApp \
           --include-package-data=ytsage \
           --include-data-dir=ytsage/assets=assets \
           setup-scripts/ytsage_entry.py
@@ -107,9 +108,9 @@ jobs:
           app_path="$expected_app_path"
         fi
 
-        executable="$app_path/Contents/MacOS/YTSage"
+        executable="$app_path/Contents/MacOS/YTSageApp"
         if [ ! -x "$executable" ]; then
-          echo "Nuitka app bundle is missing its YTSage executable." >&2
+          echo "Nuitka app bundle is missing its YTSageApp executable." >&2
           exit 1
         fi
         if [ ! -f "$app_path/Contents/MacOS/assets/Icon/icon.png" ]; then
