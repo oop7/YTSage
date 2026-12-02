@@ -61,7 +61,7 @@ jobs:
         sudo apt-get update -y
         # Nuitka compiler and Linux package tools.
         sudo apt-get install -y --no-install-recommends \
-          build-essential rpm fakeroot patchelf desktop-file-utils file xz-utils zsync libegl1 libva-drm2
+          build-essential rpm fakeroot patchelf desktop-file-utils file xz-utils zsync libegl1 libva-drm2 libpulse0
 
     - name: Install application and Nuitka
       shell: bash
@@ -220,6 +220,7 @@ jobs:
         AutoReqProv:    no
         Requires:       libEGL.so.1()(64bit)
         Requires:       libva-drm.so.2()(64bit)
+        Requires:       libpulse.so.0()(64bit)
         
         %description
         YTSage is a modern YouTube downloader with a PySide6 interface.
@@ -338,7 +339,7 @@ jobs:
         Architecture: ${deb_arch}
         Maintainer: YTSage Maintainers <noreply@example.com>
         Homepage: https://github.com/oop7/YTSage
-        Depends: libegl1, libva-drm2
+        Depends: libegl1, libva-drm2, libpulse0
         Description: YTSage - A modern YouTube downloader with a PySide6 interface
          Download videos, extract audio, fetch subtitles, and more.
         CONTROL
