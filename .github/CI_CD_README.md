@@ -14,7 +14,7 @@ The workflows are triggered manually via the GitHub Actions "Workflow Dispatch" 
 
 ### Build Process
 1. **Setup**: Uses Python 3.13 on all platforms
-2. **Builds**: Creates platform-specific executables using cx_Freeze
+2. **Builds**: Creates native application bundles and standalone distributions using Nuitka
 3. **Packages**: Generates native package formats for each platform
 4. **Release**: Creates or updates a draft GitHub release with the artifacts
 
@@ -55,8 +55,8 @@ The workflow creates the following files based on the platform:
 - `YTSage-v{version}-{arch}.flatpak` - Flatpak bundle
 
 #### macOS
-- `YTSage-v{version}-arm64.app.zip` - Zipped application bundle
-- `YTSage-v{version}-arm64.dmg` - Disk image installer
+- `YTSage-v{version}-{arch}.app.zip` - Zipped application bundle
+- `YTSage-v{version}-{arch}.dmg` - Disk image installer
 
 #### PyPI
 - `ytsage-{version}-py3-none-any.whl` - Python Wheel
@@ -68,9 +68,9 @@ The workflow creates the following files based on the platform:
 - **Release checksums**: **Create All Releases** generates and attaches `SHA256SUMS.txt` for all uploaded release assets.
 
 ### Multi-Platform Support
-- **Windows**: Uses PowerShell scripts with cx_Freeze
-- **Linux**: Uses Bash scripts with cx_Freeze, creates AppImage, RPM, and DEB
-- **macOS**: Matrix build for both Intel (x64) and Apple Silicon (arm64)
+- **Windows**: Uses Nuitka standalone builds and Inno Setup installers
+- **Linux**: Uses Nuitka and creates AppImage, RPM, DEB, and Flatpak packages
+- **macOS**: Uses Nuitka to create an app bundle, ZIP archive, and DMG for the runner's native architecture
 
 ### Manual Versioning
 - Version is strictly controlled by the input you provide at runtime.

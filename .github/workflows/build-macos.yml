@@ -57,7 +57,7 @@ jobs:
       run: |
         uv venv venv
         source venv/bin/activate
-        uv pip install . cx_Freeze
+        uv pip install . nuitka
 
     - name: Prepare build variables
       shell: bash
@@ -73,53 +73,85 @@ jobs:
         fi
         echo "Prepared build variables for version: $version on $(uname -a)"
 
-    - name: Build .app bundle (bdist_mac)
+    - name: Build .app bundle (Nuitka)
       shell: bash
       run: |
+        set -euo pipefail
         source venv/bin/activate
-        python -OO setup-scripts/setup_cxfreeze_macos.py bdist_mac
+        rm -rf dist
+        mkdir -p dist
+        python -m nuitka \
+          --standalone \
+          --enable-plugin=pyside6 \
+          --include-qt-plugins=multimedia \
+          --macos-create-app-bundle \
+          --macos-app-console-mode=disable \
+          --macos-app-icon=branding/icons/icon.icns \
+          --macos-app-version="$VERSION" \
+          --product-name=YTSage \
+          --output-dir=dist \
+          --output-filename=YTSage \
+          --include-package-data=ytsage \
+          --include-data-dir=ytsage/assets=assets \
+          setup-scripts/ytsage_entry.py
 
-        app_path="$(find "$GITHUB_WORKSPACE/dist" "$GITHUB_WORKSPACE/build" -maxdepth 3 -type d -name "YTSage-v${VERSION}.app" -print -quit 2>/dev/null || true)"
+        app_path="$(find "$GITHUB_WORKSPACE/dist" -maxdepth 2 -type d -name "*.app" -print -quit)"
         if [ -z "$app_path" ]; then
-          echo "Expected app bundle was not found for version $VERSION" >&2
+          echo "Nuitka did not produce a macOS app bundle." >&2
           exit 1
         fi
         app_path="$(cd "$(dirname "$app_path")" && pwd)/$(basename "$app_path")"
-        echo "APP_PATH=$app_path" >> "$GITHUB_ENV"
-        echo "Found app bundle at: $app_path"
-        
-    - name: Trim unnecessary files from App bundle
-      shell: bash
-      run: |
-        if [ -z "${APP_PATH:-}" ]; then
-          echo "App bundle path is not set." >&2
+        expected_app_path="$GITHUB_WORKSPACE/dist/YTSage-v${VERSION}.app"
+        if [ "$app_path" != "$expected_app_path" ]; then
+          mv "$app_path" "$expected_app_path"
+          app_path="$expected_app_path"
+        fi
+
+        executable="$app_path/Contents/MacOS/YTSage"
+        if [ ! -x "$executable" ]; then
+          echo "Nuitka app bundle is missing its YTSage executable." >&2
           exit 1
         fi
-        bash setup-scripts/trim-build-macos.sh "$APP_PATH"
+        if [ ! -f "$app_path/Contents/MacOS/assets/Icon/icon.png" ]; then
+          echo "Nuitka app bundle is missing the application icon asset." >&2
+          exit 1
+        fi
+        if ! find "$app_path/Contents" -name en.json -print -quit | grep -q .; then
+          echo "Nuitka app bundle is missing the English localization file." >&2
+          exit 1
+        fi
+        if ! find "$app_path/Contents" -type f -path '*/multimedia/*' -print -quit | grep -q .; then
+          echo "Nuitka app bundle is missing Qt Multimedia backend plugins." >&2
+          exit 1
+        fi
+
+        echo "APP_PATH=$app_path" >> "$GITHUB_ENV"
+        echo "Found app bundle at: $app_path"
 
     - name: Package and prepare release artifacts (.app.zip and .dmg)
       shell: bash
       run: |
+        set -euo pipefail
         version="${{ steps.get_version.outputs.VERSION }}"
         echo "Preparing artifacts for version: $version"
         mkdir -p artifacts
         
         if [ -n "${APP_PATH:-}" ] && [ -d "$APP_PATH" ]; then
-          app_base="$(basename "$APP_PATH")"
-          app_parent="$(dirname "$APP_PATH")"
+          zip_path="artifacts/YTSage-v${version}-${ARCH_SUFFIX}.app.zip"
+          dmg_path="artifacts/YTSage-v${version}-${ARCH_SUFFIX}.dmg"
+
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$APP_PATH" "$GITHUB_WORKSPACE/$zip_path"
+          echo "Created: $zip_path"
           
-          # Create ZIP
-          (cd "$app_parent" && zip -r "${GITHUB_WORKSPACE}/artifacts/YTSage-v${version}-${ARCH_SUFFIX}.app.zip" "$app_base")
-          echo "Created: artifacts/YTSage-v${version}-${ARCH_SUFFIX}.app.zip"
-          
-          # Create DMG (Manual)
+          # Create a DMG with an Applications shortcut.
           echo "Creating DMG from $APP_PATH..."
           mkdir -p dmg_stage
           cp -R "$APP_PATH" "dmg_stage/"
           ln -s /Applications "dmg_stage/Applications"
           
-          hdiutil create -volname "YTSage v${version}" -srcfolder "dmg_stage" -ov -format UDZO "artifacts/YTSage-v${version}-${ARCH_SUFFIX}.dmg"
-          echo "Created: artifacts/YTSage-v${version}-${ARCH_SUFFIX}.dmg"
+          hdiutil create -volname "YTSage v${version}" -srcfolder "dmg_stage" -ov -format UDZO "$dmg_path"
+          echo "Created: $dmg_path"
           
           rm -rf dmg_stage
         else
@@ -127,8 +159,6 @@ jobs:
           exit 1
         fi
 
-        zip_path="artifacts/YTSage-v${version}-${ARCH_SUFFIX}.app.zip"
-        dmg_path="artifacts/YTSage-v${version}-${ARCH_SUFFIX}.dmg"
         for artifact in "$zip_path" "$dmg_path"; do
           if [ ! -s "$artifact" ]; then
             echo "Missing or empty artifact: $artifact" >&2
