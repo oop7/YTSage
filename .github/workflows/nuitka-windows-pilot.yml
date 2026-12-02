@@ -72,6 +72,7 @@ jobs:
           python -m nuitka `
             --standalone `
             --msvc=latest `
+            --assume-yes-for-downloads `
             --enable-plugin=pyside6 `
             --windows-console-mode=disable `
             --windows-icon-from-ico=branding/icons/YTSage.ico `
