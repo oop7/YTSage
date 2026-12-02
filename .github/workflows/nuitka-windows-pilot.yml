@@ -1,6 +1,9 @@
 name: Nuitka Windows Pilot
 
 on:
+  push:
+    branches:
+      - experiment/nuitka
   workflow_dispatch:
     inputs:
       version:
@@ -26,7 +29,7 @@ jobs:
       - name: Validate version
         id: version
         env:
-          PILOT_VERSION: ${{ inputs.version }}
+          PILOT_VERSION: ${{ inputs.version || '5.7.5-beta.2' }}
         shell: powershell
         run: |
           $version = $env:PILOT_VERSION
