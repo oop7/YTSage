@@ -115,13 +115,13 @@ jobs:
           --assume-yes-for-downloads \
           --enable-plugin=pyside6 \
           --output-dir=dist \
-          --output-filename=ytsage \
+          --output-filename=YTSage \
           --include-package-data=ytsage \
           --include-data-dir=ytsage/assets=assets \
           setup-scripts/ytsage_entry.py
 
-        if [ ! -x dist/ytsage_entry.dist/ytsage ]; then
-          echo "Nuitka did not produce dist/ytsage_entry.dist/ytsage." >&2
+        if [ ! -x dist/ytsage_entry.dist/YTSage ]; then
+          echo "Nuitka did not produce dist/ytsage_entry.dist/YTSage." >&2
           exit 1
         fi
         if [ ! -f dist/ytsage_entry.dist/assets/Icon/icon.png ]; then
@@ -134,15 +134,15 @@ jobs:
         fi
 
         mv dist/ytsage_entry.dist "$build_dir"
-        if [ ! -x "$build_dir/ytsage" ]; then
-          echo "Nuitka distribution is missing its ytsage executable." >&2
+        if [ ! -x "$build_dir/YTSage" ]; then
+          echo "Nuitka distribution is missing its YTSage executable." >&2
           exit 1
         fi
         
         smoke_log="$(mktemp)"
         trap 'rm -f "$smoke_log"' EXIT
         set +e
-        QT_QPA_PLATFORM=offscreen timeout 20s "$build_dir/ytsage" >"$smoke_log" 2>&1
+        QT_QPA_PLATFORM=offscreen timeout 20s "$build_dir/YTSage" >"$smoke_log" 2>&1
         smoke_status=$?
         set -e
         if [ "$smoke_status" -ne 124 ]; then
@@ -174,7 +174,7 @@ jobs:
         # Setup metadata
         cp ytsage.desktop AppDir/
         # Fix Exec path for AppImage context (binary is in root, not /usr/bin)
-        sed -i 's|Exec=/usr/bin/ytsage|Exec=ytsage|g' AppDir/ytsage.desktop
+        sed -i 's|Exec=/usr/bin/ytsage|Exec=YTSage|g' AppDir/ytsage.desktop
         cp branding/icons/icon.png AppDir/ytsage.png
         # .DirIcon for file managers
         cp branding/icons/icon.png AppDir/.DirIcon 
@@ -185,7 +185,7 @@ jobs:
         SELF=$(readlink -f "$0")
         HERE=$(dirname "$SELF")
         export LD_LIBRARY_PATH="$HERE:$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-        exec "$HERE/ytsage" "$@"
+        exec "$HERE/YTSage" "$@"
         APPRUN
         chmod +x AppDir/AppRun
         
@@ -240,7 +240,7 @@ jobs:
         set -euo pipefail
         APPDIR="/opt/ytsage"
         cd "\$APPDIR"
-        exec "\$APPDIR/ytsage" "\$@"
+        exec "\$APPDIR/YTSage" "\$@"
         WRAPPER
         chmod 0755 %{buildroot}/usr/bin/ytsage
         
@@ -296,7 +296,7 @@ jobs:
         esac
 
         build_dir="$APP_DIST"
-        if [ ! -x "$build_dir/ytsage" ]; then
+        if [ ! -x "$build_dir/YTSage" ]; then
           echo "Error: Nuitka distribution not found at $build_dir" >&2
           exit 1
         fi
@@ -319,7 +319,7 @@ jobs:
         set -euo pipefail
         APPDIR="/opt/ytsage"
         cd "$APPDIR"
-        exec "$APPDIR/ytsage" "$@"
+        exec "$APPDIR/YTSage" "$@"
         WRAP
         chmod 0755 "$pkgroot/usr/bin/ytsage"
 
@@ -421,7 +421,7 @@ jobs:
               "build-commands": [
                 "mkdir -p /app/bin /app/share/ytsage",
                 "cp -a dist/ytsage-v${version}-flatpak/. /app/share/ytsage/",
-                "ln -s /app/share/ytsage/ytsage /app/bin/ytsage",
+                "ln -s /app/share/ytsage/YTSage /app/bin/ytsage",
                 "install -D flatpak.desktop /app/share/applications/$APP_ID.desktop",
                 "install -D branding/icons/icon.png /app/share/icons/hicolor/128x128/apps/$APP_ID.png"
               ],
@@ -438,7 +438,7 @@ jobs:
 
         # Build the Flatpak
         build_dir="$APP_DIST"
-        if [ ! -x "$build_dir/ytsage" ]; then
+        if [ ! -x "$build_dir/YTSage" ]; then
           echo "Error: Nuitka distribution not found at $build_dir for Flatpak build" >&2
           exit 1
         fi
