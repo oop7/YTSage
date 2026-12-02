@@ -378,6 +378,8 @@ class DenoSetupDialog(QDialog):
         self.status_label.setText(status)
 
     def download_finished(self, success, result) -> None:
+        # The custom completion signal fires before QThread.run() has returned.
+        self.download_thread.wait()
         self.setup_button.setEnabled(True)
         self.cancel_button.setEnabled(True)
 

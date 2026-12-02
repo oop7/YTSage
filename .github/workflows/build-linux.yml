@@ -114,6 +114,7 @@ jobs:
           --standalone \
           --assume-yes-for-downloads \
           --enable-plugin=pyside6 \
+          --include-qt-plugins=multimedia \
           --output-dir=dist \
           --output-filename=YTSage \
           --include-package-data=ytsage \
@@ -122,6 +123,10 @@ jobs:
 
         if [ ! -x dist/ytsage_entry.dist/YTSage ]; then
           echo "Nuitka did not produce dist/ytsage_entry.dist/YTSage." >&2
+          exit 1
+        fi
+        if ! find dist/ytsage_entry.dist -path '*/multimedia/*.so*' -print -quit | grep -q .; then
+          echo "Nuitka did not include Qt Multimedia backend plugins." >&2
           exit 1
         fi
         if [ ! -f dist/ytsage_entry.dist/assets/Icon/icon.png ]; then
