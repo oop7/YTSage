@@ -58,7 +58,7 @@ jobs:
       run: |
         uv venv venv
         .\venv\Scripts\Activate.ps1
-        uv pip install . cx_Freeze
+        uv pip install . cx_Freeze pywin32
 
     - name: Prepare build variables
       shell: powershell
@@ -69,6 +69,8 @@ jobs:
 
     - name: Build Standard Version (ZIP)
       shell: powershell
+      env:
+        CX_FREEZE_STAMP: pywin32
       run: |
         .\venv\Scripts\Activate.ps1
         $version = "$env:VERSION"
@@ -144,6 +146,8 @@ jobs:
 
     - name: Build FFmpeg Version (ZIP)
       shell: powershell
+      env:
+        CX_FREEZE_STAMP: pywin32
       run: |
         .\venv\Scripts\Activate.ps1
         $version = "$env:VERSION"

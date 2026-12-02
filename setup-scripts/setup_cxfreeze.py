@@ -7,6 +7,11 @@ from cx_Freeze import Executable, setup
 ROOT = Path(__file__).resolve().parent.parent
 version = os.environ.get("VERSION", "0.0.0")
 suffix = os.environ.get("YTSAGE_EXECUTABLE_SUFFIX", "")
+copyright_line = next(
+    line
+    for line in (ROOT / "LICENSE").read_text(encoding="utf-8").splitlines()
+    if line.startswith("Copyright (c) ")
+)
 
 build_exe_options = {
     "optimize": 2,
@@ -73,6 +78,7 @@ executables = [
         target_name=f"YTSage-v{version}{suffix}.exe",
         base="gui",
         icon=str(ROOT / "branding" / "icons" / "YTSage.ico"),
+        copyright=copyright_line,
     )
 ]
 
@@ -80,6 +86,7 @@ setup(
     name="YTSage",
     version=version,
     description="YTSage",
+    author="oop7",
     options={"build_exe": build_exe_options},
     executables=executables,
 )
