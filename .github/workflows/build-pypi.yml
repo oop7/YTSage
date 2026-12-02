@@ -12,6 +12,11 @@ on:
       version:
         required: true
         type: string
+      release_assets_only:
+        description: 'Upload artifacts for a parent workflow to publish'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -58,7 +63,9 @@ jobs:
           test -n "$(find dist -name '*.whl' | head -1)"
           test -n "$(find dist -name '*.tar.gz' | head -1)"
 
-      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+      - name: Create/Update draft release
+        if: ${{ !inputs.release_assets_only }}
+        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           tag_name: v${{ steps.get_version.outputs.VERSION }}
           name: YTSage v${{ steps.get_version.outputs.VERSION }}
@@ -67,3 +74,13 @@ jobs:
           files: dist/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload release artifacts for aggregate publishing
+        if: ${{ inputs.release_assets_only }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-pypi-assets
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

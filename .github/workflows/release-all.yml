@@ -16,30 +16,31 @@ jobs:
     uses: ./.github/workflows/build-windows.yml
     with:
       version: ${{ inputs.version }}
+      release_assets_only: true
     secrets: inherit
 
   release-linux:
-    needs: release-windows
     uses: ./.github/workflows/build-linux.yml
     with:
       version: ${{ inputs.version }}
+      release_assets_only: true
     secrets: inherit
 
   release-macos:
-    needs: release-linux
     uses: ./.github/workflows/build-macos.yml
     with:
       version: ${{ inputs.version }}
+      release_assets_only: true
     secrets: inherit
 
   release-pypi:
-    needs: release-macos
     uses: ./.github/workflows/build-pypi.yml
     with:
       version: ${{ inputs.version }}
+      release_assets_only: true
     secrets: inherit
 
-  release-checksums:
+  release-publish:
     needs:
       - release-windows
       - release-linux
@@ -49,23 +50,62 @@ jobs:
     permissions:
       contents: write
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      GH_REPO: ${{ github.repository }}
-      RELEASE_TAG: v${{ inputs.version }}
+      VERSION: ${{ inputs.version }}
     steps:
-      - name: Generate and upload release checksums
+      - name: Download release artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: release-assets
+          pattern: release-*-assets
+          merge-multiple: true
+
+      - name: Verify all platform artifacts were collected
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p release-assets
-          gh release download "$RELEASE_TAG" --dir release-assets --clobber
+          require_asset() {
+            if ! compgen -G "release-assets/$1" > /dev/null; then
+              echo "Missing expected release artifact matching: $1" >&2
+              exit 1
+            fi
+          }
+
+          require_asset "YTSage-v${VERSION}-Setup.exe"
+          require_asset "YTSage-v${VERSION}-ffmpeg-Setup.exe"
+          require_asset "YTSage-v${VERSION}-portable.zip"
+          require_asset "YTSage-v${VERSION}-ffmpeg-portable.zip"
+          require_asset "YTSage-v${VERSION}-*.AppImage"
+          require_asset "YTSage-v${VERSION}-*.AppImage.zsync"
+          require_asset "YTSage-v${VERSION}-*.deb"
+          require_asset "YTSage-v${VERSION}-*.rpm"
+          require_asset "YTSage-v${VERSION}-*.flatpak"
+          require_asset "YTSage-v${VERSION}-*.dmg"
+          require_asset "YTSage-v${VERSION}-*.app.zip"
+          require_asset "ytsage-*.whl"
+          require_asset "ytsage-*.tar.gz"
+
+      - name: Generate release checksums
+        shell: bash
+        run: |
+          set -euo pipefail
           (
             cd release-assets
             find . -type f ! -name 'SHA256SUMS.txt' -print0 \
               | sort -z \
-              | xargs -0 -r sha256sum
-          ) > SHA256SUMS.txt
-          test -s SHA256SUMS.txt
-          gh release upload "$RELEASE_TAG" SHA256SUMS.txt --clobber
-          gh release edit "$RELEASE_TAG" \
-            --notes "Verify downloaded release assets with SHA256SUMS.txt."
+              | xargs -0 -r sha256sum > SHA256SUMS.txt
+            test -s SHA256SUMS.txt
+          )
+
+      - name: Create/update the single draft release
+        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        with:
+          tag_name: v${{ inputs.version }}
+          name: YTSage v${{ inputs.version }}
+          body: Verify downloaded release assets with SHA256SUMS.txt.
+          draft: true
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
