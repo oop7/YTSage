@@ -32,15 +32,18 @@ jobs:
 
     - name: Get version
       id: get_version
+      env:
+        VERSION_INPUT: ${{ inputs.version || github.event.inputs.version }}
       shell: bash
       run: |
-        version="${{ inputs.version || github.event.inputs.version }}"
+        version="$VERSION_INPUT"
         if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([A-Za-z][0-9A-Za-z.-]*|[-.][0-9A-Za-z.-]+)?$ ]]; then
           echo "Invalid version '$version'. Expected semantic version format such as 1.2.3 or 1.2.3b2." >&2
           exit 1
         fi
         echo "Extracted version: $version"
         echo "VERSION=$version" >> "$GITHUB_OUTPUT"
+        echo "VERSION=$version" >> "$GITHUB_ENV"
 
     - name: Setup Python
       uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -56,30 +59,30 @@ jobs:
       shell: bash
       run: |
         sudo apt-get update -y
-        # Tools commonly required by cx_Freeze on Linux packaging
+        # Nuitka compiler and Linux package tools.
         sudo apt-get install -y --no-install-recommends \
-          rpm fakeroot patchelf desktop-file-utils file xz-utils zsync
+          build-essential rpm fakeroot patchelf desktop-file-utils file xz-utils zsync
 
-    - name: Create virtual environment and install dependencies
+    - name: Install application and Nuitka
       shell: bash
       run: |
         uv venv venv
         source venv/bin/activate
-        uv pip install . cx_Freeze
+        uv pip install . nuitka
 
     - name: Prepare build variables
       shell: bash
       run: |
-        version="${{ steps.get_version.outputs.VERSION }}"
-        echo "VERSION=$version" >> "$GITHUB_ENV"
+        version="$VERSION"
         arch="$(uname -m)" # x86_64 or aarch64
         echo "ARCH=$arch" >> "$GITHUB_ENV"
+        echo "APP_DIST=dist/ytsage-nuitka" >> "$GITHUB_ENV"
         echo "Prepared build variables for version: $version on $(uname -a)"
 
     - name: Create desktop entry
       shell: bash
       run: |
-        version="${{ steps.get_version.outputs.VERSION }}"
+        version="$VERSION"
         cat > ytsage.desktop <<DESKTOP
         [Desktop Entry]
         Type=Application
@@ -100,82 +103,73 @@ jobs:
     - name: Build AppImage and RPM
       shell: bash
       run: |
-        set -e
+        set -euo pipefail
         source venv/bin/activate
+        version="$VERSION"
+        build_dir="$APP_DIST"
 
-        # Ensure a clean build and build_exe first with -OO
-        python -OO setup-scripts/setup_cxfreeze_linux.py build_exe
+        rm -rf dist
+        mkdir -p dist
+        python -m nuitka \
+          --standalone \
+          --assume-yes-for-downloads \
+          --enable-plugin=pyside6 \
+          --output-dir=dist \
+          --output-filename=ytsage \
+          --include-package-data=ytsage \
+          --include-data-dir=ytsage/assets=assets \
+          setup-scripts/ytsage_entry.py
 
-        # Clean unnecessary files from build directory before packaging
-        build_dir=$(ls -d build/exe.* 2>/dev/null | head -n1 || true)
-        
-        if [ -n "$build_dir" ]; then
-          echo "Trimming files in $build_dir..."
-          lib_dir="$build_dir/lib"
-          
-          if [ -d "$lib_dir" ]; then
-            # 1. Remove screenshots
-            if [ -d "$lib_dir/assets/branding/screenshots" ]; then
-               rm -rf "$lib_dir/assets/branding/screenshots"
-               echo "Removed screenshots folder"
-            fi
-
-            # 2. Remove unused Qt translations
-            if [ -d "$lib_dir/PySide6/translations" ]; then
-               rm -rf "$lib_dir/PySide6/translations"
-               echo "Removed Qt translations"
-            fi
-
-            # 3. Remove unused Qt plugins
-            plugins_dir="$lib_dir/PySide6/plugins"
-            if [ -d "$plugins_dir" ]; then
-                for plugin in designer pdf sql help qml quick webengine bluetooth opengl printsupport test xml; do
-                  if [ -d "$plugins_dir/$plugin" ]; then
-                    rm -rf "$plugins_dir/$plugin"
-                    echo "Removed plugin: $plugin"
-                  fi
-                done
-                # Specific cleanups (imageformats)
-                rm -f "$plugins_dir/imageformats/libqpdf.so"
-            fi
-
-            # 4. Remove bloat shared libraries (Recursively finds in lib/ and lib/PySide6/)
-            # Matches libQt6Qml.so.6, Qt6Qml.abi3.so, etc.
-            echo "Removing bloat Qt libraries..."
-            find "$lib_dir" -name "*Qt6Web*" -delete
-            find "$lib_dir" -name "*Qt6Pdf*" -delete
-            find "$lib_dir" -name "*Qt6Qml*" -delete
-            find "$lib_dir" -name "*Qt6Quick*" -delete
-            find "$lib_dir" -name "*Qt6VirtualKeyboard*" -delete
-            find "$lib_dir" -name "*Qt6OpenGL*" -delete 
-
-            # 5. Remove build tools and unused python modules
-            for tool in setuptools wheel pkg_resources _distutils_hack curses _pyrepl; do
-               rm -rf "$lib_dir/$tool"
-               echo "Removed build tool/module: $tool"
-            done
-          else
-             echo "Warning: lib directory not found inside build_dir"
-          fi
-        else
-          echo "Warning: Build directory not found, cannot trim files"
+        if [ ! -x dist/ytsage_entry.dist/ytsage ]; then
+          echo "Nuitka did not produce dist/ytsage_entry.dist/ytsage." >&2
+          exit 1
+        fi
+        if [ ! -f dist/ytsage_entry.dist/assets/Icon/icon.png ]; then
+          echo "Nuitka did not include the application icon asset." >&2
+          exit 1
+        fi
+        if ! find dist/ytsage_entry.dist -name en.json -print -quit | grep -q .; then
+          echo "Nuitka did not include the English localization file." >&2
+          exit 1
         fi
 
-        # Build AppImage manually to avoid cx_Freeze rebuilding (and untrimming) the artifacts
-        echo "Creating AppImage manually..."
-        mkdir -p dist
+        mv dist/ytsage_entry.dist "$build_dir"
+        if [ ! -x "$build_dir/ytsage" ]; then
+          echo "Nuitka distribution is missing its ytsage executable." >&2
+          exit 1
+        fi
         
+        smoke_log="$(mktemp)"
+        trap 'rm -f "$smoke_log"' EXIT
+        set +e
+        QT_QPA_PLATFORM=offscreen timeout 20s "$build_dir/ytsage" >"$smoke_log" 2>&1
+        smoke_status=$?
+        set -e
+        if [ "$smoke_status" -ne 124 ]; then
+          cat "$smoke_log" >&2
+          echo "Nuitka application startup smoke test failed with status $smoke_status." >&2
+          exit 1
+        fi
+        sleep 1
+        log_dir="$HOME/.local/share/YTSage/logs"
+        if [ -f "$log_dir/ytsage.log" ] && grep -qE 'Language file not found:.*en\.json' "$log_dir/ytsage.log"; then
+          echo "YTSage could not locate its English localization file." >&2
+          exit 1
+        fi
+        if [ -f "$log_dir/ytsage_error.log" ] && grep -q 'Critical application error' "$log_dir/ytsage_error.log"; then
+          echo "YTSage logged a critical startup error." >&2
+          exit 1
+        fi
+
         # Download appimagetool
         wget -q -O appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
         chmod +x appimagetool
 
-        # Setup AppDir structure (Root layout matches cx_Freeze build output exactly)
+        # Setup AppDir structure from the Nuitka standalone distribution.
         rm -rf AppDir
         mkdir -p AppDir
         
-        # Copy trimmed build content DIRECTLY to AppDir root
-        # This keeps 'lib' adjacent to 'ytsage', preventing 'ModuleNotFoundError: encodings'
-        cp -r "$build_dir"/* AppDir/
+        cp -a "$build_dir"/. AppDir/
         
         # Setup metadata
         cp ytsage.desktop AppDir/
@@ -190,7 +184,7 @@ jobs:
         #!/bin/sh
         SELF=$(readlink -f "$0")
         HERE=$(dirname "$SELF")
-        export LD_LIBRARY_PATH="$HERE/lib:$LD_LIBRARY_PATH"
+        export LD_LIBRARY_PATH="$HERE:$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
         exec "$HERE/ytsage" "$@"
         APPRUN
         chmod +x AppDir/AppRun
@@ -203,7 +197,7 @@ jobs:
           AppDir "dist/ytsage-v${version}.AppImage"
 
         # Build RPM manually with proper spec file
-        version="${{ steps.get_version.outputs.VERSION }}"
+        version="$VERSION"
         arch_uname="${ARCH}"
         workspace_root="$(pwd)"
         build_dir_abs="${workspace_root}/${build_dir}"
@@ -238,7 +232,7 @@ jobs:
         mkdir -p %{buildroot}/usr/share/pixmaps
         
         # Copy application files
-        cp -a ${build_dir_abs}/* %{buildroot}/opt/ytsage/
+        cp -a ${build_dir_abs}/. %{buildroot}/opt/ytsage/
         
         # Create wrapper script
         cat > %{buildroot}/usr/bin/ytsage <<'WRAPPER'
@@ -292,7 +286,7 @@ jobs:
       shell: bash
       run: |
         set -e
-        version="${{ steps.get_version.outputs.VERSION }}"
+        version="$VERSION"
         arch_uname="${ARCH}"
         # Map uname -m to Debian arch names
         case "$arch_uname" in
@@ -301,10 +295,9 @@ jobs:
           *) deb_arch="$arch_uname" ;;
         esac
 
-        # Locate build output
-        build_dir=$(ls -d build/exe.* 2>/dev/null | head -n1)
-        if [ -z "$build_dir" ]; then
-          echo "Error: build/exe.* directory not found" >&2
+        build_dir="$APP_DIST"
+        if [ ! -x "$build_dir/ytsage" ]; then
+          echo "Error: Nuitka distribution not found at $build_dir" >&2
           exit 1
         fi
 
@@ -318,7 +311,7 @@ jobs:
                  "$pkgroot/opt/ytsage"
 
         # Install application payload under /opt/ytsage
-        cp -a "$build_dir"/* "$pkgroot/opt/ytsage/"
+        cp -a "$build_dir"/. "$pkgroot/opt/ytsage/"
 
         # Wrapper to ensure correct working directory
         cat > "$pkgroot/usr/bin/ytsage" <<'WRAP'
@@ -378,7 +371,7 @@ jobs:
     - name: Build Flatpak Bundle
       shell: bash
       run: |
-        version="${{ steps.get_version.outputs.VERSION }}"
+        version="$VERSION"
         
         # Install flatpak-builder
         sudo apt-get install -y flatpak-builder
@@ -427,7 +420,7 @@ jobs:
               "buildsystem": "simple",
               "build-commands": [
                 "mkdir -p /app/bin /app/share/ytsage",
-                "cp -r dist/ytsage-v${version}-*/* /app/share/ytsage/",
+                "cp -a dist/ytsage-v${version}-flatpak/. /app/share/ytsage/",
                 "ln -s /app/share/ytsage/ytsage /app/bin/ytsage",
                 "install -D flatpak.desktop /app/share/applications/$APP_ID.desktop",
                 "install -D branding/icons/icon.png /app/share/icons/hicolor/128x128/apps/$APP_ID.png"
@@ -444,20 +437,14 @@ jobs:
         EOF
 
         # Build the Flatpak
-        # Note: In a real environment, building from source is preferred.
-        # Here we are "bundling" the already built binaries from the previous step (cx_Freeze) for simplicity in CI.
-        # This requires the 'dist/' folder to be populated by the previous 'Create cx_Freeze setup script' + build steps.
-        # Wait, the previous steps built into 'build/exe.linux-...' not 'dist/'. Let's find it.
-        
-        build_dir=$(ls -d build/exe.* 2>/dev/null | head -n1)
-        if [ -z "$build_dir" ]; then
-          echo "Error: build/exe.* directory not found for Flatpak build" >&2
+        build_dir="$APP_DIST"
+        if [ ! -x "$build_dir/ytsage" ]; then
+          echo "Error: Nuitka distribution not found at $build_dir for Flatpak build" >&2
           exit 1
         fi
         
-        # Move build dir to a fixed location for the manifest source to catch
         mkdir -p dist/ytsage-v${version}-flatpak
-        cp -r "$build_dir"/* "dist/ytsage-v${version}-flatpak/"
+        cp -a "$build_dir"/. "dist/ytsage-v${version}-flatpak/"
         
         # Install runtime/sdk
         flatpak install -y --user flathub org.kde.Platform//6.10 org.kde.Sdk//6.10
@@ -472,7 +459,7 @@ jobs:
     - name: Package and prepare release artifacts (.AppImage, .rpm, .deb)
       shell: bash
       run: |
-        version="${{ steps.get_version.outputs.VERSION }}"
+        version="$VERSION"
         mkdir -p artifacts
 
         # Copy AppImage

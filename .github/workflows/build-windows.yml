@@ -1,9 +1,6 @@
 name: Build Windows Release
 
 on:
-  push:
-    branches:
-      - experiment/nuitka
   workflow_dispatch:
     inputs:
       version:
@@ -38,7 +35,7 @@ jobs:
     - name: Get version
       id: get_version
       env:
-        VERSION_INPUT: ${{ inputs.version || github.event.inputs.version || '5.7.5-beta.2' }}
+        VERSION_INPUT: ${{ inputs.version || github.event.inputs.version }}
       shell: powershell
       run: |
         $version = $env:VERSION_INPUT
@@ -372,17 +369,7 @@ jobs:
           }
         }
 
-    - name: Upload Windows test artifacts
-      if: github.event_name == 'push'
-      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-      with:
-        name: YTSage-Nuitka-Windows-Test
-        path: artifacts/*
-        if-no-files-found: error
-        retention-days: 14
-
     - name: Create draft release
-      if: github.event_name != 'push'
       uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
       with:
         tag_name: v${{ steps.get_version.outputs.VERSION }}
