@@ -424,7 +424,7 @@ jobs:
               "buildsystem": "simple",
               "build-commands": [
                 "cd src && autoreconf -i",
-                "cd src && ./configure --prefix=/app --disable-static --enable-shared",
+                "cd src && CFLAGS='-O2 -std=gnu17' ./configure --prefix=/app --disable-static --enable-shared",
                 "cd src && make -j\$(nproc)",
                 "cd src && make install"
               ],
