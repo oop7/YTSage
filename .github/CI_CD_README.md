@@ -14,7 +14,7 @@ The workflows are triggered manually via the GitHub Actions "Workflow Dispatch" 
 
 ### Build Process
 1. **Setup**: Uses Python 3.13 on all platforms
-2. **Builds**: Creates native application bundles and standalone distributions using Nuitka
+2. **Builds**: Desktop release builds create native application bundles and standalone distributions using Nuitka
 3. **Packages**: Generates native package formats for each platform
 4. **Release**: Creates or updates a draft GitHub release with the artifacts
 
@@ -114,7 +114,7 @@ The workflow files are located in `.github/workflows/`:
 
 ## Notes
 
-- All builds use cx_Freeze for packaging.
+- Desktop release builds use Nuitka; the PyPI package uses the standard Python packaging backend.
 - FFmpeg binaries are bundled where needed (Windows).
-- Screenshots are removed from builds to reduce size.
+- Documentation screenshots are excluded from desktop release bundles.
 - Draft releases allow for review before publication.

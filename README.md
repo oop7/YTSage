@@ -119,8 +119,8 @@ Simply download the pre-built installer for your operating system:
 <details>
 <summary>🛠️ Installation Steps</summary>
 
-- **DMG Installer (`.dmg`)**: Double-click to mount, then drag `YTSage.app` to your Applications folder.
-- **Application Archive (`.zip`)**: Extract the zip and move `YTSage.app` to your Applications folder.
+- **DMG Installer (`.dmg`)**: Double-click to mount, then drag `YTSage-v<version>.app` to your Applications folder.
+- **Application Archive (`.zip`)**: Extract the zip and move `YTSage-v<version>.app` to your Applications folder.
 
 *Note: If you encounter an "Application is damaged" error, see the troubleshooting section below.*
 </details>
@@ -145,16 +145,16 @@ Simply download the pre-built installer for your operating system:
   Releases also include a matching `.AppImage.zsync` file and update metadata for AppImage managers that support automatic updates.
 - **DEB (`.deb`)**:
   ```bash
-  sudo dpkg -i ytsage_*.deb
+  sudo dpkg -i YTSage-v*.deb
   sudo apt-get install -f # Fix missing dependencies if needed
   ```
 - **RPM (`.rpm`)**:
   ```bash
-  sudo rpm -i ytsage-*.rpm
+  sudo rpm -i YTSage-v*.rpm
   ```
 - **Flatpak**: Follow instructions on Flathub or run:
   ```bash
-  flatpak install flathub io.github.oop7.ytsage
+  flatpak install flathub io.github.oop7.YTSage
   ```
 </details>
 
@@ -517,9 +517,9 @@ If you see this error on macOS Sonoma or newer, you need to remove the quarantin
     ```bash
     xattr -d com.apple.quarantine 
     ```
-3.  **Drag the `YTSage.app` file** from your Finder window and drop it directly into the Terminal window. This will automatically paste the correct file path.
+3.  **Drag the `YTSage-v<version>.app` file** from your Finder window and drop it directly into the Terminal window. This will automatically paste the correct file path.
 4.  **Press Enter** to run the command.
-5.  **Try opening YTSage.app again.** It should now launch correctly.
+5.  **Try opening YTSage-v<version>.app again.** It should now launch correctly.
 
 ---
 

@@ -30,7 +30,7 @@ def get_asset_path(asset_relative_path: str) -> Path:
     Returns:
         Path: Absolute path to the asset file
     """
-    # Check if running as a frozen executable (PyInstaller, cx_Freeze, etc.)
+    # Check if running as a frozen executable.
     if getattr(sys, "frozen", False):
         # Running as a frozen executable
         # Try sys._MEIPASS first (PyInstaller)
@@ -39,10 +39,9 @@ def get_asset_path(asset_relative_path: str) -> Path:
             if asset_path.exists():
                 return asset_path
         
-        # For cx_Freeze, assets are typically in lib/ directory next to the executable
         executable_dir = Path(sys.executable).parent
         
-        # Try with lib/ prefix (cx_Freeze standard structure)
+        # Support older bundles that store assets under lib/.
         asset_path = executable_dir / "lib" / asset_relative_path
         if asset_path.exists():
             return asset_path
