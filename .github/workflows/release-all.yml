@@ -19,18 +19,21 @@ jobs:
     secrets: inherit
 
   release-linux:
+    needs: release-windows
     uses: ./.github/workflows/build-linux.yml
     with:
       version: ${{ inputs.version }}
     secrets: inherit
 
   release-macos:
+    needs: release-linux
     uses: ./.github/workflows/build-macos.yml
     with:
       version: ${{ inputs.version }}
     secrets: inherit
 
   release-pypi:
+    needs: release-macos
     uses: ./.github/workflows/build-pypi.yml
     with:
       version: ${{ inputs.version }}
