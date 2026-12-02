@@ -91,13 +91,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             throw "Nuitka standalone build failed."
           }
-          if (-not (Test-Path "dist\YTSage.dist\YTSage.exe")) {
-            throw "Nuitka did not produce dist\YTSage.dist\YTSage.exe."
+          if (-not (Test-Path "dist\ytsage_entry.dist\YTSage.exe")) {
+            throw "Nuitka did not produce dist\ytsage_entry.dist\YTSage.exe."
           }
-          if (-not (Test-Path "dist\YTSage.dist\assets\Icon\icon.png")) {
+          if (-not (Test-Path "dist\ytsage_entry.dist\assets\Icon\icon.png")) {
             throw "Nuitka did not include the application icon asset."
           }
-          if (-not (Get-ChildItem "dist\YTSage.dist" -Filter "en.json" -Recurse | Select-Object -First 1)) {
+          if (-not (Get-ChildItem "dist\ytsage_entry.dist" -Filter "en.json" -Recurse | Select-Object -First 1)) {
             throw "Nuitka did not include the English localization file."
           }
 
@@ -107,7 +107,7 @@ jobs:
           COPYRIGHT: ${{ steps.version.outputs.COPYRIGHT }}
         shell: powershell
         run: |
-          $exe = Get-Item "dist\YTSage.dist\YTSage.exe"
+          $exe = Get-Item "dist\ytsage_entry.dist\YTSage.exe"
           $info = $exe.VersionInfo
           $expected = @{
             FileDescription = "YTSage - YouTube video downloader"
@@ -130,7 +130,7 @@ jobs:
         shell: powershell
         run: |
           $env:QT_QPA_PLATFORM = "offscreen"
-          $process = Start-Process -FilePath "dist\YTSage.dist\YTSage.exe" -PassThru
+          $process = Start-Process -FilePath "dist\ytsage_entry.dist\YTSage.exe" -PassThru
           try {
             Start-Sleep -Seconds 20
             $process.Refresh()
@@ -166,7 +166,7 @@ jobs:
           $version = $env:VERSION
           New-Item -ItemType Directory -Path artifacts -Force | Out-Null
           Compress-Archive `
-            -Path "dist\YTSage.dist\*" `
+            -Path "dist\ytsage_entry.dist\*" `
             -DestinationPath "artifacts\YTSage-v$version-nuitka-portable.zip" `
             -CompressionLevel Optimal
 
