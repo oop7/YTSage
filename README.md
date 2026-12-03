@@ -67,17 +67,17 @@ YTSage is designed for users who want a **simple yet powerful YouTube downloader
 
 <div align="center">
 
-| Core Features | Advanced Features | Extra Features |
-|-----------------------------------|-----------------------------------------|------------------------------------|
-| 🎥 Format Table | 🚫 SponsorBlock Integration | 🎞️ FPS/HDR Display |
-| 🎵 Audio Extraction | 📝 Subtitle Selection & Merging | 🔄 Auto Update yt-dlp |
-| ✨ Simple UI | 💾 Save Description & Thumbnail | 🛠️ FFmpeg/yt-dlp/Deno Detection |
-| 📋 Playlist Support & Selector | 🚀 Speed Limiter | ⚙️ Custom Commands |
-| 📑 Chapter Integration | ✂️ Video Section Trimming | 🍪 Login with Cookies |
-| 📜 Download History | 🔄 Version Channel Selection | 🌐 Proxy Support |
-| 🎚️ Audio Format Conversion | 🎬 Video Format Settings | 🆙 Built-in Updater Tab |
-| 🌍 Generic Mode | 🔊 Audio Normalization (EBU R128) | 🌍 Localized in 16 Languages |
-| 💾 Playlist Export | ⚙️ Default Quality & Subtitles | |
+| Downloads & Sources | Media & Processing | App & Tools |
+|---|---|---|
+| 🎥 Format Table | 🎵 Audio Extraction | ✨ Simple UI |
+| 📋 Playlist Support & Selector | 🚫 SponsorBlock Integration | 🚀 Speed Limiter |
+| 📑 Chapter Integration | 📝 Subtitle Selection & Merging | 🔄 Automatic yt-dlp Updates |
+| 📜 Download History | 🎞️ FPS & HDR Display | 🛠️ FFmpeg/yt-dlp/Deno Detection |
+| 🌍 Generic Mode | 💾 Save Description & Thumbnail | ⚙️ Custom Commands |
+| 💾 Playlist Export | ✂️ Video Section Trimming | 🔄 Version Channel Selection |
+| 🍪 Cookie-Based Login | 🎚️ Audio Format Conversion | 🆙 Built-in Updater Tab |
+| 🌐 Proxy Support | 🎬 Video Format Settings | 🌍 Available in 16 Languages |
+| ⚙️ Default Quality & Subtitles | 🔊 Audio Normalization (EBU R128) | |
 </div>
 
 <a id="installation"></a>
