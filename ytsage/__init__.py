@@ -4,5 +4,5 @@ YTSage - YouTube Video Downloader
 A modern, user-friendly YouTube video downloader built with PySide6.
 """
 
-__version__ = "5.7.8b1"
+__version__ = "5.7.8b2"
 __author__ = "oop7"
