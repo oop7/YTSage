@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="$locale" dir="$direction">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>$page_title — YTSage</title>
+    <link rel="icon" type="image/png" href="${asset_prefix}assets/ytsage-icon.png">
+    <link rel="stylesheet" href="${asset_prefix}styles.css">
+  </head>
+  <body
+    class="docs-page"
+    data-copy-label="$copy_code"
+    data-copied-label="$copied_code"
+    data-copy-failed-label="$copy_failed"
+    data-search-failed="$docs_search_failed"
+  >
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="$home_href" aria-label="YTSage">
+          <img src="${asset_prefix}assets/ytsage-wordmark.svg" alt="YTSage" width="160" height="37">
+        </a>
+        <nav class="navigation" aria-label="$main_navigation">
+          <a href="$home_href">$docs_home</a>
+          <a href="$readme_href">$docs_source_label</a>
+          <details class="language-switcher">
+            <summary aria-label="$choose_language">
+              <svg class="language-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"></circle>
+                <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.7"></ellipse>
+                <path d="M3 12h18" stroke="currentColor" stroke-width="1.7"></path>
+              </svg>
+              <span>$language_code</span>
+              <svg class="language-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </summary>
+            <div class="language-menu">
+              $docs_language_options
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container docs-main" id="top">
+      <div class="docs-page-heading">
+        <p class="eyebrow">YTSage</p>
+        <h1>$page_title</h1>
+      </div>
+      <div class="docs-layout">
+        <aside class="docs-sidebar">
+          <div class="docs-search">
+            <label for="docs-search-input">$docs_search_label</label>
+            <input
+              id="docs-search-input"
+              type="search"
+              placeholder="$docs_search_placeholder"
+              autocomplete="off"
+            >
+            <p class="docs-no-results" data-no-results hidden>$docs_no_results</p>
+            <p class="docs-search-error" data-search-error hidden>$docs_search_failed</p>
+            <div class="docs-search-results" data-search-results hidden></div>
+          </div>
+          <nav class="docs-toc" aria-label="$docs_toc_title">
+            <h2>$docs_toc_title</h2>
+            $docs_page_links
+          </nav>
+        </aside>
+        <article class="docs-content" id="docs-content">
+          $docs_content
+        </article>
+      </div>
+    </main>
+    <script src="${asset_prefix}docs-search.js" defer></script>
+    <script src="${asset_prefix}copy-code.js" defer></script>
+  </body>
+</html>
