@@ -15,7 +15,7 @@
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/oop7?color=c90000&style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/oop7)
 
 **Modern YouTube downloader with a clean PySide6 interface.**  
-Choose from available video formats, download playlists, extract audio, fetch subtitles, and more. Also supports other yt-dlp-compatible sites.
+Download playlists, extract audio, fetch subtitles, and use SponsorBlock with format selection and support for other yt-dlp-compatible sites.
 ### 🌍 README Languages
 
 English: [EN](README.md)
