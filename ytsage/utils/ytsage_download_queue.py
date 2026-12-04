@@ -81,7 +81,7 @@ class DownloadQueue:
     @classmethod
     def clear_finished(cls) -> None:
         with cls._lock:
-            jobs = [job for job in cls._read() if job.get("status") not in {"completed", "failed"}]
+            jobs = [job for job in cls._read() if job.get("status") != "completed"]
             cls._write(jobs)
 
     @classmethod
