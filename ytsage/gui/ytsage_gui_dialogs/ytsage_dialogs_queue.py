@@ -40,7 +40,7 @@ class QueueDialog(QDialog):
         self.clear_button = QPushButton(_("queue.clear_finished"))
         self.clear_button.clicked.connect(self.clear_finished)
         self.start_button = QPushButton(_("queue.start"))
-        self.start_button.clicked.connect(self.start_requested.emit)
+        self.start_button.clicked.connect(self.start_queue)
         self.start_button.setStyleSheet(StyleSheet.DOWNLOAD_BUTTON)
         start_glow = QGraphicsDropShadowEffect(self.start_button)
         start_glow.setColor(QColor("#ff1f1f"))
@@ -100,3 +100,7 @@ class QueueDialog(QDialog):
     def clear_finished(self) -> None:
         DownloadQueue.clear_finished()
         self.refresh()
+
+    def start_queue(self) -> None:
+        self.accept()
+        self.start_requested.emit()
