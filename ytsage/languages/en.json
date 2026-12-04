@@ -238,7 +238,8 @@
     "status_failed": "Failed",
     "status_cancelled": "Cancelled",
     "started": "Download queue started.",
-    "all_done": "All queued downloads completed."
+    "all_done": "All queued downloads completed.",
+    "all_done_with_failures": "Queue finished, but one or more downloads failed."
   },
   "update": {
     "title": "Update yt-dlp",

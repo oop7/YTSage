@@ -1269,7 +1269,12 @@ class YTSageApp(QMainWindow, FormatTableMixin, VideoInfoMixin, AnalysisMixin):  
         )
         if next_job is None:
             self.queue_running = False
-            self.set_status_message_animated(_("queue.all_done"))
+            message = (
+                "queue.all_done_with_failures"
+                if any(job.get("status") == "failed" for job in jobs)
+                else "queue.all_done"
+            )
+            self.set_status_message_animated(_(message))
             return
         DownloadQueue.update(next_job["id"], status="downloading", error=None)
         self.current_queue_job = next_job

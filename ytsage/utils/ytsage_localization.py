@@ -187,6 +187,7 @@ class LocalizationManager:
             "status_cancelled": "Cancelled",
             "started": "Download queue started.",
             "all_done": "All queued downloads completed.",
+            "all_done_with_failures": "Queue finished, but one or more downloads failed.",
         },
         "formats": {
             "show_formats": "Show formats:",
