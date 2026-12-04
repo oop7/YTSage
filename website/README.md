@@ -21,4 +21,7 @@ The download buttons detect the visitor's operating system and use the GitHub
 Releases API to link directly to the latest matching installer. If the API is
 unavailable, the page falls back to the latest releases page.
 
-Deploy the contents of `website/dist/` to GitHub Pages.
+To publish the site, set the repository's GitHub Pages source to **GitHub
+Actions** under Settings > Pages. The `Deploy website` workflow builds the
+site and deploys `website/dist/` when website sources, README translations, or
+branding change on `main`. It can also be started manually from the Actions tab.
