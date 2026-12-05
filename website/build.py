@@ -170,6 +170,7 @@ def parse_readme_sections(source_path: Path) -> list[dict[str, object]]:
         identifier = re.search(r'\bid="([^"]+)"', attrs)
         if identifier is None:
             raise ValueError(f"Documentation heading in {source_path} has no id.")
+        section_id = identifier.group(1)
         end = headings[index + 1].start() if index + 1 < len(headings) else len(rendered)
         body = rendered[heading.end() : end]
         subsections = list(
@@ -177,7 +178,7 @@ def parse_readme_sections(source_path: Path) -> list[dict[str, object]]:
         )
         sections.append(
             {
-                "id": identifier.group(1),
+                "id": section_id,
                 "title": strip_emoji(plain_text(heading.group("title"))),
                 "body": body,
                 "subsections": subsections,
@@ -195,6 +196,17 @@ EMOJI = re.compile(
 def strip_emoji(text: str) -> str:
     """Remove emoji (and the space after them) from generated documentation text."""
     return EMOJI.sub("", text)
+
+
+BACK_TO_TOP = re.compile(
+    r'<p[^>]*>\s*<a\b[^>]*href="[^"]*#top"[^>]*>.*?</a>\s*</p>',
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def strip_back_to_top(content: str) -> str:
+    """Remove README-specific 'Back to Top' links from documentation pages."""
+    return BACK_TO_TOP.sub("", content)
 
 
 INLINE_FENCE = re.compile(
@@ -322,6 +334,8 @@ def assign_doc_pages(
         zip(localized_sections, canonical_sections, strict=True)
     ):
         page_slug = safe_slug(str(canonical["id"]))
+        if page_slug == "star-history":
+            continue
         all_subsections = localized["subsections"]
         canonical_subsections = canonical["subsections"]
         section_id = str(canonical["id"])
@@ -409,32 +423,166 @@ def assign_doc_pages(
     return groups, anchor_pages
 
 
+DOCS_CATEGORIES: list[tuple[str, str, tuple[str, ...]]] = [
+    ("docs_cat_getting_started", "Getting Started", ("why-ytsage", "features", "installation", "screenshots")),
+    ("docs_cat_user_guide", "User Guide", ("usage", "troubleshooting")),
+    ("docs_cat_developers", "Developers & Contributing", ("contributing", "ytsage-project-structure")),
+    ("docs_cat_project", "Project & Legal", ("sponsor", "acknowledgments", "license", "disclaimer")),
+]
+
+
+def categorize_doc_groups(
+    groups: list[dict[str, object]], locale: dict[str, object]
+) -> tuple[list[dict[str, object]], dict[str, str]]:
+    """Group top-level documentation sections into logical sidebar categories."""
+    by_slug = {str(group["slug"]): group for group in groups}
+    assigned: set[str] = set()
+    categories: list[dict[str, object]] = []
+    category_by_slug: dict[str, str] = {}
+
+    for key, default_label, slugs in DOCS_CATEGORIES:
+        label = str(locale.get(key, default_label))
+        items = []
+        for slug in slugs:
+            group = by_slug.get(slug)
+            if group is None:
+                continue
+            items.append(group)
+            assigned.add(slug)
+            category_by_slug[slug] = label
+            for child in group["children"]:
+                category_by_slug[str(child["slug"])] = label
+        if items:
+            categories.append({"key": key, "label": label, "groups": items})
+
+    leftover = [group for group in groups if str(group["slug"]) not in assigned]
+    if leftover:
+        label = str(locale.get("docs_cat_other", "More"))
+        for group in leftover:
+            category_by_slug[str(group["slug"])] = label
+            for child in group["children"]:
+                category_by_slug[str(child["slug"])] = label
+        categories.append({"key": "docs_cat_other", "label": label, "groups": leftover})
+
+    return categories, category_by_slug
+
+
 def render_doc_page_links(
-    groups: list[dict[str, object]], current_page: str | None = None
+    categories: list[dict[str, object]],
+    overview_label: str,
+    current_page: str | None = None,
 ) -> str:
-    items = []
-    for group in groups:
-        slug = str(group["slug"])
-        current = ' aria-current="page"' if slug == current_page else ""
-        item = (
-            f'<li><a href="{escape(slug, quote=True)}.html"{current}>'
-            f'{escape(str(group["title"]))}</a>'
+    overview_current = ' aria-current="page"' if current_page == "index" else ""
+    parts = [
+        '<div class="docs-toc-group">'
+        f'<ul class="docs-page-list"><li><a href="index.html"{overview_current}>'
+        f"{escape(overview_label)}</a></li></ul></div>"
+    ]
+    for category in categories:
+        items = []
+        for group in category["groups"]:
+            slug = str(group["slug"])
+            current = ' aria-current="page"' if slug == current_page else ""
+            item = (
+                f'<li><a href="{escape(slug, quote=True)}.html"{current}>'
+                f'{escape(str(group["title"]))}</a>'
+            )
+            children = group["children"]
+            if children:
+                child_items = []
+                for child in children:
+                    child_slug = str(child["slug"])
+                    child_current = (
+                        ' aria-current="page"' if child_slug == current_page else ""
+                    )
+                    child_items.append(
+                        f'<li><a href="{escape(child_slug, quote=True)}.html"{child_current}>'
+                        f'{escape(str(child["title"]))}</a></li>'
+                    )
+                item += f"<ul>{''.join(child_items)}</ul>"
+            items.append(f"{item}</li>")
+        parts.append(
+            '<div class="docs-toc-group">'
+            f'<p class="docs-toc-group-title">{escape(str(category["label"]))}</p>'
+            f'<ul class="docs-page-list">{"".join(items)}</ul>'
+            "</div>"
         )
-        children = group["children"]
-        if children:
-            child_items = []
-            for child in children:
-                child_slug = str(child["slug"])
-                child_current = (
-                    ' aria-current="page"' if child_slug == current_page else ""
-                )
-                child_items.append(
-                    f'<li><a href="{escape(child_slug, quote=True)}.html"{child_current}>'
+    return "".join(parts)
+
+
+def render_docs_breadcrumbs(
+    docs_label: str,
+    category_label: str | None,
+    page_title: str,
+    parent_group: dict[str, object] | None = None,
+    is_index: bool = False,
+) -> str:
+    if is_index:
+        return ""
+    crumbs = [f'<a href="index.html">{escape(docs_label)}</a>']
+    if category_label:
+        crumbs.append(f'<span>{escape(category_label)}</span>')
+    if parent_group is not None:
+        crumbs.append(
+            f'<a href="{escape(str(parent_group["slug"]), quote=True)}.html">'
+            f'{escape(str(parent_group["title"]))}</a>'
+        )
+    crumbs.append(f'<span aria-current="page">{escape(page_title)}</span>')
+    sep = '<span class="docs-breadcrumbs-sep" aria-hidden="true">/</span>'
+    return f'<nav class="docs-breadcrumbs" aria-label="Breadcrumb">{sep.join(crumbs)}</nav>'
+
+
+def render_docs_overview(
+    locale: dict[str, object],
+    groups: list[dict[str, object]],
+    categories: list[dict[str, object]],
+) -> str:
+    intro = escape(str(locale.get("docs_overview_intro", locale["description"])))
+    sections = []
+    for category in categories:
+        links = []
+        for group in category["groups"]:
+            slug = str(group["slug"])
+            item = f'<li><a href="{escape(slug, quote=True)}.html">{escape(str(group["title"]))}</a>'
+            children = group["children"]
+            if children:
+                child_links = "".join(
+                    f'<li><a href="{escape(str(child["slug"]), quote=True)}.html">'
                     f'{escape(str(child["title"]))}</a></li>'
+                    for child in children
                 )
-            item += f"<ul>{''.join(child_items)}</ul>"
-        items.append(f"{item}</li>")
-    return f'<ul class="docs-page-list">{"".join(items)}</ul>'
+                item += f"<ul>{child_links}</ul>"
+            links.append(f"{item}</li>")
+        sections.append(
+            f'<section class="docs-section"><h2>{escape(str(category["label"]))}</h2>'
+            f'<ul class="docs-page-list">{"".join(links)}</ul></section>'
+        )
+
+    return f'<p class="docs-overview-intro">{intro}</p>{"".join(sections)}'
+
+
+def enrich_hub_intro(
+    content: str, slug: str, locale: dict[str, object]
+) -> str:
+    """Add a concise overview paragraph to parent hub pages that have no body text."""
+    hub_intros = {
+        "installation": (
+            "docs_installation_intro",
+            "Choose the installation method that best fits your setup. Most users should start with the pre-built desktop installer.",
+        ),
+        "usage": (
+            "docs_usage_intro",
+            "Step-by-step guides covering everything from basic video downloads to playlists, audio extraction, and advanced options.",
+        ),
+    }
+    if slug not in hub_intros:
+        return content
+    key, default_text = hub_intros[slug]
+    # Check if there is any visible text outside the anchor span.
+    if plain_text(content):
+        return content
+    intro_html = f'<p class="docs-overview-intro">{escape(str(locale.get(key, default_text)))}</p>'
+    return f"{content}{intro_html}"
 
 
 def add_child_page_links(
@@ -656,31 +804,42 @@ def main() -> None:
             canonical_sections if code == "en" else parse_readme_sections(readme_path)
         )
         groups, anchor_pages = assign_doc_pages(localized_sections, canonical_sections)
-        page_links = render_doc_page_links(groups)
+        categories, category_by_slug = categorize_doc_groups(groups, locale)
+        overview_label = str(locale.get("docs_overview_label", "Overview"))
+        docs_breadcrumb_label = str(locale.get("nav_docs", "Docs"))
+        page_links = render_doc_page_links(categories, overview_label, current_page="index")
         docs_destination = destination / "docs"
         docs_destination.mkdir(parents=True, exist_ok=True)
         search_index = []
 
         pages = []
-        for group in groups:
-            pages.append((group, group))
-            pages.extend((child, group) for child in group["children"])
+        for category in categories:
+            for group in category["groups"]:
+                pages.append((group, group))
+                pages.extend((child, group) for child in group["children"])
 
         ordered_pages = [page for page, _ in pages]
         for page_index, (page, group) in enumerate(pages):
             slug = str(page["slug"])
-            content = strip_emoji(fix_inline_fences(rewrite_readme_urls(
+            content = strip_back_to_top(strip_emoji(fix_inline_fences(rewrite_readme_urls(
                 str(page["content"]),
                 readme_path,
                 docs_prefix,
                 anchor_pages,
                 slug,
-            )))
+            ))))
             if page is group:
+                content = enrich_hub_intro(content, slug, locale)
                 content = add_child_page_links(
                     content, group["children"], str(locale["docs_toc_title"])
                 )
             page_title = str(page["title"])
+            breadcrumbs = render_docs_breadcrumbs(
+                docs_breadcrumb_label,
+                category_by_slug.get(slug),
+                page_title,
+                parent_group=None if page is group else group,
+            )
             docs_values = {
                 key: escape(str(locale[key]), quote=True)
                 for key in (
@@ -711,7 +870,8 @@ def main() -> None:
                     ),
                     "docs_language_options": render_docs_language_options(code, locales),
                     "page_title": escape(page_title, quote=True),
-                    "docs_page_links": render_doc_page_links(groups, slug),
+                    "docs_breadcrumbs": breadcrumbs,
+                    "docs_page_links": render_doc_page_links(categories, overview_label, slug),
                     "docs_content": content,
                     "theme_toggle": theme_toggle,
                     "docs_on_this_page": docs_on_this_page,
@@ -738,10 +898,7 @@ def main() -> None:
                 }
             )
 
-        index_content = (
-            f'<section class="docs-section"><h2>'
-            f'{escape(str(locale["docs_toc_title"]))}</h2>{page_links}</section>'
-        )
+        index_content = render_docs_overview(locale, groups, categories)
         index_values = {
             key: escape(str(locale[key]), quote=True)
             for key in (
@@ -772,6 +929,7 @@ def main() -> None:
                 ),
                 "docs_language_options": render_docs_language_options(code, locales),
                 "page_title": escape(str(locale["docs_page_title"]), quote=True),
+                "docs_breadcrumbs": "",
                 "docs_page_links": page_links,
                 "docs_content": index_content,
                 "theme_toggle": theme_toggle,

@@ -527,6 +527,19 @@ code { font-family: var(--font-mono); font-size: 0.86rem; }
 .docs-page-heading { margin-bottom: 36px; }
 .docs-page-heading h1 { margin-bottom: 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; }
 
+.docs-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.docs-breadcrumbs a { color: var(--muted); text-decoration: none; }
+.docs-breadcrumbs a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.docs-breadcrumbs-sep { color: var(--faint); user-select: none; }
+
 .docs-layout {
   display: grid;
   grid-template-columns: minmax(210px, 264px) minmax(0, 1fr);
@@ -595,6 +608,16 @@ code { font-family: var(--font-mono); font-size: 0.86rem; }
 .docs-toc { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
 .docs-toc h2,
 .docs-outline h2 { margin-bottom: 12px; font-size: 0.92rem; }
+.docs-toc-group + .docs-toc-group { margin-top: 18px; }
+.docs-toc-group-title {
+  margin: 0 0 6px;
+  padding-inline: 10px;
+  color: var(--faint);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .docs-toc ul { margin: 0; padding: 0; list-style: none; }
 .docs-toc li ul { margin-top: 2px; padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
 .docs-toc li { margin: 2px 0; }
@@ -623,7 +646,14 @@ code { font-family: var(--font-mono); font-size: 0.86rem; }
 .docs-outline a[aria-current="true"] { border-inline-start-color: var(--accent); color: var(--accent-text); font-weight: 600; }
 .docs-outline li.level-3 a { padding-inline-start: 24px; }
 
-.docs-topic-links { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.docs-overview-intro {
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.docs-topic-links { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 .docs-topic-links ul { margin: 0; padding-inline-start: 20px; }
 .docs-topic-links li { margin-block: 8px; }
 

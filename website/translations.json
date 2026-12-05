@@ -80,7 +80,15 @@
     "theme_toggle": "Toggle color theme",
     "docs_on_this_page": "On this page",
     "docs_previous": "Previous",
-    "docs_next": "Next"
+    "docs_next": "Next",
+    "docs_overview_label": "Overview",
+    "docs_overview_intro": "Welcome to the YTSage documentation. Learn how to install the app, configure formats and subtitles, manage download queues, and troubleshoot common issues.",
+    "docs_cat_getting_started": "Getting Started",
+    "docs_cat_user_guide": "User Guide",
+    "docs_cat_developers": "Developers & Contributing",
+    "docs_cat_project": "Project & Legal",
+    "docs_installation_intro": "Choose the installation method that best fits your setup. Most users should start with the pre-built desktop installer.",
+    "docs_usage_intro": "Step-by-step guides covering everything from basic video downloads to playlists, audio extraction, and advanced options."
   },
   "ar": {
     "name": "العربية",
