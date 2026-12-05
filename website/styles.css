@@ -525,7 +525,6 @@ code { font-family: var(--font-mono); font-size: 0.86rem; }
 .docs-page { overflow-x: clip; }
 .docs-main { padding-block: 44px 110px; }
 .docs-page-heading { margin-bottom: 36px; }
-.docs-page-heading .eyebrow { margin-bottom: 8px; }
 .docs-page-heading h1 { margin-bottom: 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; }
 
 .docs-layout {
