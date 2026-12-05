@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex">
+    <title>Page not found — YTSage</title>
+    <base href="$site_url">
+    <link rel="icon" type="image/png" href="assets/ytsage-icon.png">
+    <script>try{var t=localStorage.getItem("ytsage-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .not-found { display: grid; min-height: calc(100vh - 160px); place-content: center; justify-items: start; padding-block: 64px; }
+      .not-found .code { margin: 0 0 4px; color: var(--accent-text); font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; }
+      .not-found h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+      .not-found p { max-width: 46ch; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="./" aria-label="YTSage">
+          <img src="assets/ytsage-icon.png" alt="" width="30" height="30">
+          <span class="brand-text">YT<span>Sage</span></span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+          $theme_toggle
+        </nav>
+      </div>
+    </header>
+    <main class="container not-found">
+      <p class="code">404</p>
+      <h1>This page doesn’t exist.</h1>
+      <p>The link may be outdated, or the address was mistyped. Head back to the homepage or browse the documentation.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="./">Back to YTSage</a>
+        <a class="button button-secondary" href="docs/index.html">Documentation</a>
+      </div>
+    </main>
+    <script src="theme.js" defer></script>
+  </body>
+</html>

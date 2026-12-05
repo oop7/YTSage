@@ -3,9 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0f12">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
     <title>$page_title — YTSage</title>
+    $seo_tags
     <link rel="icon" type="image/png" href="${asset_prefix}assets/ytsage-icon.png">
+    <link rel="apple-touch-icon" href="${asset_prefix}assets/ytsage-icon.png">
+    <script>try{var t=localStorage.getItem("ytsage-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="stylesheet" href="${asset_prefix}styles.css">
   </head>
   <body
@@ -14,15 +19,18 @@
     data-copied-label="$copied_code"
     data-copy-failed-label="$copy_failed"
     data-search-failed="$docs_search_failed"
+    data-outline-label="$docs_on_this_page"
   >
     <header class="site-header">
       <div class="container header-content">
         <a class="brand" href="$home_href" aria-label="YTSage">
-          <img src="${asset_prefix}assets/ytsage-wordmark.svg" alt="YTSage" width="160" height="37">
+          <img class="wordmark wordmark-dark" src="${asset_prefix}assets/ytsage-wordmark.svg" alt="YTSage" width="140" height="32">
+          <img class="wordmark wordmark-light" src="${asset_prefix}assets/ytsage-wordmark-light.svg" alt="" width="140" height="32">
         </a>
         <nav class="navigation" aria-label="$main_navigation">
           <a href="$home_href">$docs_home</a>
           <a href="$readme_href">$docs_source_label</a>
+          $theme_toggle
           <details class="language-switcher">
             <summary aria-label="$choose_language">
               <svg class="language-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
@@ -52,12 +60,16 @@
         <aside class="docs-sidebar">
           <div class="docs-search">
             <label for="docs-search-input">$docs_search_label</label>
-            <input
-              id="docs-search-input"
-              type="search"
-              placeholder="$docs_search_placeholder"
-              autocomplete="off"
-            >
+            <div class="docs-search-field">
+              <input
+                id="docs-search-input"
+                type="search"
+                placeholder="$docs_search_placeholder"
+                autocomplete="off"
+                aria-keyshortcuts="Control+K Meta+K"
+              >
+              <kbd class="docs-search-hint" data-search-hint aria-hidden="true">Ctrl K</kbd>
+            </div>
             <p class="docs-no-results" data-no-results hidden>$docs_no_results</p>
             <p class="docs-search-error" data-search-error hidden>$docs_search_failed</p>
             <div class="docs-search-results" data-search-results hidden></div>
@@ -69,10 +81,13 @@
         </aside>
         <article class="docs-content" id="docs-content">
           $docs_content
+          $docs_pager
         </article>
       </div>
     </main>
+    <script src="${asset_prefix}theme.js" defer></script>
     <script src="${asset_prefix}docs-search.js" defer></script>
+    <script src="${asset_prefix}docs-outline.js" defer></script>
     <script src="${asset_prefix}copy-code.js" defer></script>
   </body>
 </html>

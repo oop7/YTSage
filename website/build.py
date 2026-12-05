@@ -1,6 +1,7 @@
 import json
 import re
 import shutil
+import textwrap
 import unicodedata
 from html import escape, unescape
 from pathlib import Path
@@ -9,6 +10,10 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 import markdown
 
+
+# Public address of the deployed site. GitHub project pages live under /<repo>/.
+# Used for canonical links, hreflang, social previews, sitemap.xml and 404.html.
+SITE_URL = "https://oop7.github.io/YTSage/"
 
 ROOT = Path(__file__).parent
 REPOSITORY = ROOT.parent.resolve()
@@ -80,6 +85,23 @@ REQUIRED_FIELDS = {
     "footer_source",
     "footer_issue",
 }
+
+FEATURE_ICONS = [
+    # sliders: format selection
+    '<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',
+    # list with play: playlists
+    '<path d="M12 12H3M16 6H3M12 18H3"/><path d="m16 12 5 3-5 3z"/>',
+    # captions: audio and subtitles
+    '<rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/>',
+    # toggles: more control
+    '<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+]
+
+THEME_TOGGLE = (
+    '<button class="theme-toggle" type="button" data-theme-toggle aria-label="{label}" title="{label}">'
+    '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>'
+)
 
 
 def prepare_readme(source_path: Path) -> str:
@@ -156,12 +178,75 @@ def parse_readme_sections(source_path: Path) -> list[dict[str, object]]:
         sections.append(
             {
                 "id": identifier.group(1),
-                "title": plain_text(heading.group("title")),
+                "title": strip_emoji(plain_text(heading.group("title"))),
                 "body": body,
                 "subsections": subsections,
             }
         )
     return sections
+
+
+EMOJI = re.compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u2712\u2715-\u27BF\u2B50\u2B55\u2300-\u23FF"
+    "\u20E3\uFE0F\u200D]+\\s*"
+)
+
+
+def strip_emoji(text: str) -> str:
+    """Remove emoji (and the space after them) from generated documentation text."""
+    return EMOJI.sub("", text)
+
+
+INLINE_FENCE = re.compile(
+    r"<code>(?:bash|sh|shell|zsh|console)[ \t]*\n(.*?)</code>", re.DOTALL
+)
+
+
+def fix_inline_fences(content: str) -> str:
+    """Turn fenced code blocks that Markdown flattened into inline <code>
+    (fences nested in list items without enough indentation) into real blocks."""
+
+    def block(match: re.Match[str]) -> str:
+        code = textwrap.dedent(match.group(1)).strip("\n")
+        return f'<pre><code class="language-bash">{code}</code></pre>'
+
+    return INLINE_FENCE.sub(block, content)
+
+
+PAGER_ARROW = (
+    '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="{path}"/></svg>'
+)
+
+
+def render_pager(
+    pages: list[dict[str, object]], index: int, previous_label: str, next_label: str
+) -> str:
+    """Previous / next links shown below a documentation page."""
+    links = []
+    for offset, label, rel, css, path in (
+        (-1, previous_label, "prev", "prev", "m15 18-6-6 6-6"),
+        (1, next_label, "next", "next", "m9 18 6-6-6-6"),
+    ):
+        target = index + offset
+        if not 0 <= target < len(pages):
+            continue
+        arrow = PAGER_ARROW.format(path=path)
+        title = escape(str(pages[target]["title"]))
+        inner = (
+            f'{arrow}<span class="docs-pager-text"><span class="docs-pager-label">'
+            f'{escape(label)}</span><span class="docs-pager-title">{title}</span></span>'
+            if offset < 0
+            else f'<span class="docs-pager-text"><span class="docs-pager-label">'
+            f'{escape(label)}</span><span class="docs-pager-title">{title}</span></span>{arrow}'
+        )
+        links.append(
+            f'<a class="docs-pager-link docs-pager-{css}" rel="{rel}" '
+            f'href="{escape(str(pages[target]["slug"]), quote=True)}.html">{inner}</a>'
+        )
+    if not links:
+        return ""
+    return f'<nav class="docs-pager" aria-label="{escape(previous_label)} / {escape(next_label)}">{"".join(links)}</nav>'
 
 
 def safe_slug(value: str) -> str:
@@ -305,7 +390,7 @@ def assign_doc_pages(
             child_body = body[heading.end() : child_end]
             child_page = {
                 "slug": child_slug,
-                "title": plain_text(heading.group("title")),
+                "title": strip_emoji(plain_text(heading.group("title"))),
                 "content": (
                     f'<span class="docs-anchor" id="{escape(localized_id.group(1), quote=True)}"></span>'
                     f"{child_body}"
@@ -377,12 +462,14 @@ def render_feature_items(features: list[list[str]]) -> str:
         raise ValueError("Each language must define four feature title/description pairs.")
 
     return "\n".join(
-        "            <article class=\"feature-item\">\n"
-        f"              <span class=\"feature-index\">{index:02d}</span>\n"
-        f"              <h3>{escape(title)}</h3>\n"
-        f"              <p>{escape(description)}</p>\n"
-        "            </article>"
-        for index, (title, description) in enumerate(features, start=1)
+        "          <article class=\"feature-item\">\n"
+        "            <span class=\"feature-icon\" aria-hidden=\"true\">"
+        "<svg class=\"icon\" viewBox=\"0 0 24 24\" focusable=\"false\">"
+        f"{FEATURE_ICONS[index]}</svg></span>\n"
+        f"            <h3>{escape(title)}</h3>\n"
+        f"            <p>{escape(description)}</p>\n"
+        "          </article>"
+        for index, (title, description) in enumerate(features)
     )
 
 
@@ -391,7 +478,7 @@ def render_usage_steps(steps: list[list[str]]) -> str:
         raise ValueError("Each language must define three usage title/description pairs.")
 
     return "\n".join(
-        "            <article class=\"usage-step\">\n"
+        "          <article class=\"usage-step\">\n"
         f"              <span class=\"usage-step-number\">{index:02d}</span>\n"
         f"              <h3>{escape(title)}</h3>\n"
         f"              <p>{escape(description)}</p>\n"
@@ -435,6 +522,73 @@ def render_docs_language_options(
     return "\n              ".join(options)
 
 
+def page_url(code: str, docs_page: str | None = None) -> str:
+    """Absolute URL of a landing page (docs_page=None) or a docs page."""
+    base = SITE_URL if code == "en" else f"{SITE_URL}{code}/"
+    return base if docs_page is None else f"{base}docs/{docs_page}"
+
+
+def seo_tags(
+    code: str,
+    locales: dict[str, dict[str, object]],
+    title: str,
+    description: str,
+    docs_page: str | None = None,
+    alternates: bool = True,
+) -> str:
+    """Canonical, hreflang and social-preview tags for one page."""
+    canonical = page_url(code, docs_page)
+    image = f"{SITE_URL}assets/og-image.png"
+    tags = [f'<link rel="canonical" href="{escape(canonical, quote=True)}">']
+    if alternates:
+        for other in locales:
+            tags.append(
+                f'<link rel="alternate" hreflang="{HTML_LANGUAGES[other]}" '
+                f'href="{escape(page_url(other, docs_page), quote=True)}">'
+            )
+        tags.append(
+            f'<link rel="alternate" hreflang="x-default" href="{escape(page_url("en", docs_page), quote=True)}">'
+        )
+    tags += [
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="YTSage">',
+        f'<meta property="og:locale" content="{HTML_LANGUAGES[code].replace("-", "_")}">',
+        f'<meta property="og:title" content="{escape(title, quote=True)}">',
+        f'<meta property="og:description" content="{escape(description, quote=True)}">',
+        f'<meta property="og:url" content="{escape(canonical, quote=True)}">',
+        f'<meta property="og:image" content="{image}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    return "\n    ".join(tags)
+
+
+def write_site_files(locales: dict[str, dict[str, object]], docs_pages: dict[str, list[str]]) -> None:
+    """sitemap.xml, robots.txt, 404.html and .nojekyll for GitHub Pages."""
+    urls = [page_url(code) for code in locales]
+    urls += [page_url(code, page) for code in locales for page in docs_pages.get(code, [])]
+    entries = "\n".join(f"  <url><loc>{escape(url)}</loc></url>" for url in urls)
+    (OUTPUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}\n</urlset>\n",
+        encoding="utf-8",
+    )
+    (OUTPUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8"
+    )
+    # Disable Jekyll processing so every generated file is served as-is.
+    (OUTPUT / ".nojekyll").write_text("", encoding="utf-8")
+
+    en = locales["en"]
+    (OUTPUT / "404.html").write_text(
+        Template((ROOT / "404.html").read_text(encoding="utf-8")).substitute(
+            site_url=SITE_URL,
+            theme_toggle=THEME_TOGGLE.format(label=escape(str(en.get("theme_toggle", "Toggle color theme")), quote=True)),
+        ),
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     locales: dict[str, dict[str, object]] = json.loads(
         (ROOT / "translations.json").read_text(encoding="utf-8")
@@ -442,15 +596,25 @@ def main() -> None:
     if set(locales) != set(HTML_LANGUAGES):
         raise ValueError("translations.json must contain exactly the configured 16 languages.")
 
+    # dist/ is fully generated; clearing it drops pages left over from older builds.
+    shutil.rmtree(OUTPUT, ignore_errors=True)
+
     template = Template((ROOT / "index.html").read_text(encoding="utf-8"))
     docs_template = Template((ROOT / "docs.html").read_text(encoding="utf-8"))
     canonical_sections = parse_readme_sections(REPOSITORY / "README.md")
+    docs_slugs: dict[str, list[str]] = {}
     for code, locale in locales.items():
         missing = REQUIRED_FIELDS - locale.keys()
         if missing:
             raise ValueError(f"{code} is missing translations: {', '.join(sorted(missing))}")
 
         prefix = "./" if code == "en" else "../"
+        theme_toggle = THEME_TOGGLE.format(
+            label=escape(str(locale.get("theme_toggle", "Toggle color theme")), quote=True)
+        )
+        docs_on_this_page = escape(
+            str(locale.get("docs_on_this_page", "On this page")), quote=True
+        )
         page_values = {
             key: escape(str(locale[key]), quote=True)
             for key in REQUIRED_FIELDS
@@ -466,6 +630,13 @@ def main() -> None:
                 "feature_items": render_feature_items(locale["features"]),
                 "usage_steps": render_usage_steps(locale["usage_steps"]),
                 "docs_href": "./docs/index.html",
+                "theme_toggle": theme_toggle,
+                "seo_tags": seo_tags(
+                    code,
+                    locales,
+                    str(locale["page_title"]),
+                    str(locale["description"]),
+                ),
             }
         )
 
@@ -495,15 +666,16 @@ def main() -> None:
             pages.append((group, group))
             pages.extend((child, group) for child in group["children"])
 
-        for page, group in pages:
+        ordered_pages = [page for page, _ in pages]
+        for page_index, (page, group) in enumerate(pages):
             slug = str(page["slug"])
-            content = rewrite_readme_urls(
+            content = strip_emoji(fix_inline_fences(rewrite_readme_urls(
                 str(page["content"]),
                 readme_path,
                 docs_prefix,
                 anchor_pages,
                 slug,
-            )
+            )))
             if page is group:
                 content = add_child_page_links(
                     content, group["children"], str(locale["docs_toc_title"])
@@ -541,8 +713,20 @@ def main() -> None:
                     "page_title": escape(page_title, quote=True),
                     "docs_page_links": render_doc_page_links(groups, slug),
                     "docs_content": content,
+                    "theme_toggle": theme_toggle,
+                    "docs_on_this_page": docs_on_this_page,
+                    "docs_pager": render_pager(
+                        ordered_pages, page_index,
+                        str(locale.get("docs_previous", "Previous")),
+                        str(locale.get("docs_next", "Next")),
+                    ),
+                    "seo_tags": seo_tags(
+                        code, locales, page_title, plain_text(content)[:160],
+                        f"{slug}.html", alternates=False,
+                    ),
                 }
             )
+            docs_slugs.setdefault(code, []).append(f"{slug}.html")
             (docs_destination / f"{slug}.html").write_text(
                 docs_template.substitute(docs_values), encoding="utf-8"
             )
@@ -590,8 +774,16 @@ def main() -> None:
                 "page_title": escape(str(locale["docs_page_title"]), quote=True),
                 "docs_page_links": page_links,
                 "docs_content": index_content,
+                "theme_toggle": theme_toggle,
+                "docs_on_this_page": docs_on_this_page,
+                "docs_pager": "",
+                "seo_tags": seo_tags(
+                    code, locales, str(locale["docs_page_title"]),
+                    str(locale["description"]), "index.html",
+                ),
             }
         )
+        docs_slugs.setdefault(code, []).append("index.html")
         (docs_destination / "index.html").write_text(
             docs_template.substitute(index_values), encoding="utf-8"
         )
@@ -609,7 +801,8 @@ def main() -> None:
 
     shutil.copy2(ROOT / "styles.css", OUTPUT / "styles.css")
     shutil.copy2(ROOT / "downloads.js", OUTPUT / "downloads.js")
-    shutil.copy2(ROOT / "scroll-animations.js", OUTPUT / "scroll-animations.js")
+    shutil.copy2(ROOT / "theme.js", OUTPUT / "theme.js")
+    shutil.copy2(ROOT / "docs-outline.js", OUTPUT / "docs-outline.js")
     shutil.copy2(ROOT / "docs-search.js", OUTPUT / "docs-search.js")
     shutil.copy2(ROOT / "copy-code.js", OUTPUT / "copy-code.js")
     shutil.copytree(ROOT / "assets", OUTPUT / "assets", dirs_exist_ok=True)
@@ -618,6 +811,7 @@ def main() -> None:
         OUTPUT / "docs-assets" / "branding",
         dirs_exist_ok=True,
     )
+    write_site_files(locales, docs_slugs)
     print(f"Generated {len(locales)} localized landing pages and docs pages in {OUTPUT}")
 
 

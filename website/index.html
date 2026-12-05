@@ -3,11 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0f12">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
     <meta name="description" content="$description">
     <title>$page_title</title>
+    $seo_tags
     <link rel="icon" type="image/png" href="${asset_prefix}assets/ytsage-icon.png">
-    <link rel="preload" href="${asset_prefix}assets/ytsage-wordmark.svg" as="image" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="${asset_prefix}assets/ytsage-icon.png">
+    <script>try{var t=localStorage.getItem("ytsage-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="stylesheet" href="${asset_prefix}styles.css">
   </head>
   <body
@@ -20,13 +24,15 @@
     <header class="site-header" id="top">
       <div class="container header-content">
         <a class="brand" href="#top" aria-label="YTSage">
-          <img src="${asset_prefix}assets/ytsage-wordmark.svg" alt="YTSage" width="160" height="37">
+          <img class="wordmark wordmark-dark" src="${asset_prefix}assets/ytsage-wordmark.svg" alt="YTSage" width="140" height="32">
+          <img class="wordmark wordmark-light" src="${asset_prefix}assets/ytsage-wordmark-light.svg" alt="" width="140" height="32">
         </a>
         <nav class="navigation" aria-label="$main_navigation">
           <a href="#features">$nav_features</a>
           <a href="#usage">$nav_usage</a>
           <a class="nav-docs" href="$docs_href">$nav_docs</a>
           <a class="nav-download" href="#download">$nav_download</a>
+          $theme_toggle
           <details class="language-switcher">
             <summary aria-label="$choose_language">
               <svg class="language-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
@@ -50,12 +56,12 @@
     <main id="main">
       <section class="hero container">
         <div class="hero-copy">
-          <p class="eyebrow">$hero_eyebrow</p>
           <h1>$hero_title</h1>
           <p class="hero-description">$hero_description</p>
           <div class="hero-actions">
             <a class="button button-primary" data-os-download href="#download">
-              <span data-download-label>$get_ytsage</span> <span aria-hidden="true">&rarr;</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4.5 20h15"></path></svg>
+              <span data-download-label>$get_ytsage</span>
             </a>
             <a class="button button-secondary" href="https://github.com/oop7/YTSage">
               <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -64,28 +70,37 @@
               $view_github
             </a>
           </div>
-          <p class="platform-note">$platforms</p>
+          <p class="platform-note">
+            <span class="platform-icons" aria-hidden="true">
+              <span class="os-icon os-windows"></span>
+              <span class="os-icon os-macos"></span>
+              <span class="os-icon os-linux"></span>
+            </span>
+            $platforms
+          </p>
         </div>
         <figure class="app-preview">
-          <img
-            src="${asset_prefix}assets/ytsage-main.png"
-            alt="$screenshot_alt"
-            width="900"
-            height="778"
-          >
+          <div class="window">
+            <img
+              src="${asset_prefix}assets/ytsage-main.png"
+              alt="$screenshot_alt"
+              width="898"
+              height="776"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
         </figure>
       </section>
 
-      <section class="features-section section" id="features">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">$features_eyebrow</p>
-            <h2>$features_title</h2>
-            <p>$features_description</p>
-          </div>
-          <div class="feature-grid">
-            $feature_items
-          </div>
+      <section class="features-section section container" id="features">
+        <div class="section-heading">
+          <p class="eyebrow">$features_eyebrow</p>
+          <h2>$features_title</h2>
+          <p>$features_description</p>
+        </div>
+        <div class="feature-grid">
+$feature_items
         </div>
       </section>
 
@@ -97,7 +112,7 @@
             <p>$usage_description</p>
           </div>
           <div class="usage-grid">
-            $usage_steps
+$usage_steps
           </div>
         </div>
       </section>
@@ -106,11 +121,11 @@
         <div class="container">
           <div class="download-options-heading">
             <h2>$nav_download</h2>
+            <span class="release-tag" data-release-tag hidden></span>
           </div>
           <div
             class="platform-downloads"
             data-platform-downloads
-            data-asset-prefix="${asset_prefix}assets/"
             aria-live="polite"
           >
             <p>$download_description</p>
@@ -121,7 +136,7 @@
             <div class="install-method-grid">
               <article class="install-method">
                 <h4 class="install-method-title">
-                  <img class="install-method-icon" src="${asset_prefix}assets/python.svg" alt="" aria-hidden="true" width="32" height="32">
+                  <span class="os-icon os-python install-method-icon" aria-hidden="true"></span>
                   $pypi_option_title
                 </h4>
                 <p>$python_requirement</p>
@@ -130,7 +145,7 @@
               </article>
               <article class="install-method">
                 <h4 class="install-method-title">
-                  <img class="install-method-icon" src="${asset_prefix}assets/docker.svg" alt="" aria-hidden="true" width="32" height="32">
+                  <span class="os-icon os-docker install-method-icon" aria-hidden="true"></span>
                   $docker_option_title
                 </h4>
                 <p>$docker_option_description</p>
@@ -148,17 +163,19 @@ docker compose up -d</code></pre>
     <footer class="site-footer">
       <div class="container footer-content">
         <a class="brand footer-brand" href="#top" aria-label="YTSage">
-          <img src="${asset_prefix}assets/ytsage-wordmark.svg" alt="YTSage" width="132" height="30">
+          <img class="wordmark wordmark-dark" src="${asset_prefix}assets/ytsage-wordmark.svg" alt="YTSage" width="140" height="32">
+          <img class="wordmark wordmark-light" src="${asset_prefix}assets/ytsage-wordmark-light.svg" alt="" width="140" height="32">
         </a>
         <p>$footer_tagline</p>
         <div class="footer-links">
+          <a href="$docs_href">$nav_docs</a>
           <a href="https://github.com/oop7/YTSage">$footer_source</a>
           <a href="https://github.com/oop7/YTSage/issues">$footer_issue</a>
         </div>
       </div>
     </footer>
+    <script src="${asset_prefix}theme.js" defer></script>
     <script src="${asset_prefix}downloads.js" defer></script>
-    <script src="${asset_prefix}scroll-animations.js" defer></script>
     <script src="${asset_prefix}copy-code.js" defer></script>
   </body>
 </html>

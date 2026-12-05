@@ -3,10 +3,11 @@
   const releaseApiUrl = "https://api.github.com/repos/oop7/YTSage/releases/latest";
   const buttons = [...document.querySelectorAll("[data-os-download]")];
   const downloads = document.querySelector("[data-platform-downloads]");
+  const releaseTag = document.querySelector("[data-release-tag]");
   const releaseGroups = [
-    { id: "windows", label: "Windows", icon: "Windows.svg" },
-    { id: "macos", label: "macOS", icon: "Macos.svg" },
-    { id: "linux", label: "Linux", icon: "Linux.svg" },
+    { id: "windows", label: "Windows" },
+    { id: "macos", label: "macOS" },
+    { id: "linux", label: "Linux" },
   ];
 
   function detectPlatform() {
@@ -78,18 +79,15 @@
 
       const section = document.createElement("section");
       const title = document.createElement("div");
-      const icon = document.createElement("img");
+      const icon = document.createElement("span");
       const heading = document.createElement("h3");
       const list = document.createElement("ul");
       section.className = "platform-download";
       section.id = `download-options-${group.id}`;
       section.tabIndex = -1;
       title.className = "platform-download-title";
-      icon.className = "platform-download-icon";
-      icon.src = `${downloads.dataset.assetPrefix}${group.icon}`;
-      icon.alt = "";
-      icon.width = 24;
-      icon.height = 24;
+      icon.className = `os-icon os-${group.id} platform-download-icon`;
+      icon.setAttribute("aria-hidden", "true");
       heading.textContent = group.label;
       title.append(icon, heading);
 
@@ -136,6 +134,10 @@
       }
 
       const release = await response.json();
+      if (releaseTag && release.tag_name) {
+        releaseTag.textContent = release.tag_name;
+        releaseTag.hidden = false;
+      }
       const assets = release.assets.filter((asset) => getAssetPlatform(asset.name));
       renderDownloadOptions(assets);
 

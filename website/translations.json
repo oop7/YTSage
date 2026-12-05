@@ -38,24 +38,49 @@
     "features_title": "More control, all in one app.",
     "features_description": "Choose what to download and how to save it.",
     "features": [
-      ["Format selection", "Compare available quality, resolution, codecs, frame rates, and HDR."],
-      ["Playlist downloads", "Review playlist contents and select the videos you want."],
-      ["Audio and subtitles", "Extract audio, choose subtitle tracks, and merge subtitles with video."],
-      ["More control", "Use SponsorBlock, chapters, trimming, proxy support, and custom options."]
+      [
+        "Format selection",
+        "Compare available quality, resolution, codecs, frame rates, and HDR."
+      ],
+      [
+        "Playlist downloads",
+        "Review playlist contents and select the videos you want."
+      ],
+      [
+        "Audio and subtitles",
+        "Extract audio, choose subtitle tracks, and merge subtitles with video."
+      ],
+      [
+        "More control",
+        "Use SponsorBlock, chapters, trimming, proxy support, and custom options."
+      ]
     ],
     "usage_eyebrow": "Getting started",
     "usage_title": "How to use YTSage",
     "usage_description": "Download a video or playlist in three simple steps.",
     "usage_steps": [
-      ["Add a link", "Paste a video or playlist link from a supported site and click Analyze."],
-      ["Choose what to download", "Select video or audio, quality, subtitles, and options like SponsorBlock."],
-      ["Download", "Click Download. Files are saved to your Downloads folder by default."]
+      [
+        "Add a link",
+        "Paste a video or playlist link from a supported site and click Analyze."
+      ],
+      [
+        "Choose what to download",
+        "Select video or audio, quality, subtitles, and options like SponsorBlock."
+      ],
+      [
+        "Download",
+        "Click Download. Files are saved to your Downloads folder by default."
+      ]
     ],
     "download_description": "Explore the latest releases and installation options for your platform.",
     "download_button": "Browse releases",
     "footer_tagline": "Open source. Made for easy video downloads.",
     "footer_source": "Source",
-    "footer_issue": "Report an issue"
+    "footer_issue": "Report an issue",
+    "theme_toggle": "Toggle color theme",
+    "docs_on_this_page": "On this page",
+    "docs_previous": "Previous",
+    "docs_next": "Next"
   },
   "ar": {
     "name": "العربية",
@@ -96,24 +121,49 @@
     "features_title": "تحكم أكبر في تطبيق واحد.",
     "features_description": "اختر ما تريد تنزيله وكيفية حفظه.",
     "features": [
-      ["اختيار الصيغة", "قارن الجودة والدقة وبرامج الترميز ومعدل الإطارات وHDR المتاحة."],
-      ["تنزيل قوائم التشغيل", "استعرض محتوى قائمة التشغيل واختر الفيديوهات التي تريدها."],
-      ["الصوت والترجمات", "استخرج الصوت، واختر مسارات الترجمة، وادمجها مع الفيديو."],
-      ["تحكم إضافي", "استخدم SponsorBlock والفصول والقص ودعم البروكسي والخيارات المخصصة."]
+      [
+        "اختيار الصيغة",
+        "قارن الجودة والدقة وبرامج الترميز ومعدل الإطارات وHDR المتاحة."
+      ],
+      [
+        "تنزيل قوائم التشغيل",
+        "استعرض محتوى قائمة التشغيل واختر الفيديوهات التي تريدها."
+      ],
+      [
+        "الصوت والترجمات",
+        "استخرج الصوت، واختر مسارات الترجمة، وادمجها مع الفيديو."
+      ],
+      [
+        "تحكم إضافي",
+        "استخدم SponsorBlock والفصول والقص ودعم البروكسي والخيارات المخصصة."
+      ]
     ],
     "usage_eyebrow": "البدء",
     "usage_title": "كيفية استخدام YTSage",
     "usage_description": "نزّل فيديو أو قائمة تشغيل في ثلاث خطوات بسيطة.",
     "usage_steps": [
-      ["أضف رابطًا", "الصق رابط فيديو أو قائمة تشغيل من موقع مدعوم ثم اضغط تحليل."],
-      ["اختر ما تريد تنزيله", "اختر الفيديو أو الصوت والجودة والترجمات وخيارات مثل SponsorBlock."],
-      ["نزّل الملف", "اضغط تنزيل. تُحفظ الملفات افتراضيًا في مجلد التنزيلات."]
+      [
+        "أضف رابطًا",
+        "الصق رابط فيديو أو قائمة تشغيل من موقع مدعوم ثم اضغط تحليل."
+      ],
+      [
+        "اختر ما تريد تنزيله",
+        "اختر الفيديو أو الصوت والجودة والترجمات وخيارات مثل SponsorBlock."
+      ],
+      [
+        "نزّل الملف",
+        "اضغط تنزيل. تُحفظ الملفات افتراضيًا في مجلد التنزيلات."
+      ]
     ],
     "download_description": "تصفّح أحدث الإصدارات وخيارات التثبيت المناسبة لمنصتك.",
     "download_button": "تصفّح الإصدارات",
     "footer_tagline": "مفتوح المصدر لتنزيل الفيديو بسهولة.",
     "footer_source": "المصدر",
-    "footer_issue": "الإبلاغ عن مشكلة"
+    "footer_issue": "الإبلاغ عن مشكلة",
+    "theme_toggle": "تبديل مظهر الألوان",
+    "docs_on_this_page": "في هذه الصفحة",
+    "docs_previous": "السابق",
+    "docs_next": "التالي"
   },
   "de": {
     "name": "Deutsch",
@@ -154,24 +204,49 @@
     "features_title": "Mehr Kontrolle in einer App.",
     "features_description": "Wähle aus, was du herunterladen und wie du es speichern möchtest.",
     "features": [
-      ["Formatauswahl", "Vergleiche verfügbare Qualität, Auflösung, Codecs, Bildraten und HDR."],
-      ["Playlist-Downloads", "Sieh dir Playlist-Inhalte an und wähle die gewünschten Videos aus."],
-      ["Audio und Untertitel", "Extrahiere Audio, wähle Untertitelspuren und füge Untertitel ins Video ein."],
-      ["Mehr Kontrolle", "Nutze SponsorBlock, Kapitel, Zuschnitt, Proxy-Unterstützung und eigene Optionen."]
+      [
+        "Formatauswahl",
+        "Vergleiche verfügbare Qualität, Auflösung, Codecs, Bildraten und HDR."
+      ],
+      [
+        "Playlist-Downloads",
+        "Sieh dir Playlist-Inhalte an und wähle die gewünschten Videos aus."
+      ],
+      [
+        "Audio und Untertitel",
+        "Extrahiere Audio, wähle Untertitelspuren und füge Untertitel ins Video ein."
+      ],
+      [
+        "Mehr Kontrolle",
+        "Nutze SponsorBlock, Kapitel, Zuschnitt, Proxy-Unterstützung und eigene Optionen."
+      ]
     ],
     "usage_eyebrow": "Erste Schritte",
     "usage_title": "YTSage verwenden",
     "usage_description": "Videos und Playlists in drei einfachen Schritten herunterladen.",
     "usage_steps": [
-      ["Link einfügen", "Füge einen Video- oder Playlist-Link von einer unterstützten Website ein und klicke auf „Analysieren“."],
-      ["Download auswählen", "Wähle Video oder Audio, Qualität, Untertitel und Optionen wie SponsorBlock."],
-      ["Herunterladen", "Klicke auf „Download“. Dateien werden standardmäßig im Downloads-Ordner gespeichert."]
+      [
+        "Link einfügen",
+        "Füge einen Video- oder Playlist-Link von einer unterstützten Website ein und klicke auf „Analysieren“."
+      ],
+      [
+        "Download auswählen",
+        "Wähle Video oder Audio, Qualität, Untertitel und Optionen wie SponsorBlock."
+      ],
+      [
+        "Herunterladen",
+        "Klicke auf „Download“. Dateien werden standardmäßig im Downloads-Ordner gespeichert."
+      ]
     ],
     "download_description": "Entdecke die neuesten Releases und Installationsoptionen für deine Plattform.",
     "download_button": "Releases ansehen",
     "footer_tagline": "Open Source. Einfach Videos herunterladen.",
     "footer_source": "Quellcode",
-    "footer_issue": "Problem melden"
+    "footer_issue": "Problem melden",
+    "theme_toggle": "Farbthema wechseln",
+    "docs_on_this_page": "Auf dieser Seite",
+    "docs_previous": "Zurück",
+    "docs_next": "Weiter"
   },
   "es": {
     "name": "Español",
@@ -212,24 +287,49 @@
     "features_title": "Más control en una sola aplicación.",
     "features_description": "Elige qué descargar y cómo guardarlo.",
     "features": [
-      ["Selección de formato", "Compara la calidad, resolución, códecs, fotogramas por segundo y HDR disponibles."],
-      ["Descargas de listas", "Revisa el contenido de una lista y selecciona los videos que quieras."],
-      ["Audio y subtítulos", "Extrae audio, elige pistas de subtítulos y combínalas con el video."],
-      ["Más control", "Usa SponsorBlock, capítulos, recorte, proxy y opciones personalizadas."]
+      [
+        "Selección de formato",
+        "Compara la calidad, resolución, códecs, fotogramas por segundo y HDR disponibles."
+      ],
+      [
+        "Descargas de listas",
+        "Revisa el contenido de una lista y selecciona los videos que quieras."
+      ],
+      [
+        "Audio y subtítulos",
+        "Extrae audio, elige pistas de subtítulos y combínalas con el video."
+      ],
+      [
+        "Más control",
+        "Usa SponsorBlock, capítulos, recorte, proxy y opciones personalizadas."
+      ]
     ],
     "usage_eyebrow": "Primeros pasos",
     "usage_title": "Cómo usar YTSage",
     "usage_description": "Descarga un video o una lista en tres sencillos pasos.",
     "usage_steps": [
-      ["Añade un enlace", "Pega el enlace de un video o una lista de un sitio compatible y haz clic en Analizar."],
-      ["Elige qué descargar", "Selecciona video o audio, calidad, subtítulos y opciones como SponsorBlock."],
-      ["Descarga", "Haz clic en Descargar. De forma predeterminada, los archivos se guardan en Descargas."]
+      [
+        "Añade un enlace",
+        "Pega el enlace de un video o una lista de un sitio compatible y haz clic en Analizar."
+      ],
+      [
+        "Elige qué descargar",
+        "Selecciona video o audio, calidad, subtítulos y opciones como SponsorBlock."
+      ],
+      [
+        "Descarga",
+        "Haz clic en Descargar. De forma predeterminada, los archivos se guardan en Descargas."
+      ]
     ],
     "download_description": "Consulta las últimas versiones y las opciones de instalación para tu plataforma.",
     "download_button": "Ver versiones",
     "footer_tagline": "Código abierto para descargar videos fácilmente.",
     "footer_source": "Código fuente",
-    "footer_issue": "Informar de un problema"
+    "footer_issue": "Informar de un problema",
+    "theme_toggle": "Cambiar tema de color",
+    "docs_on_this_page": "En esta página",
+    "docs_previous": "Anterior",
+    "docs_next": "Siguiente"
   },
   "fr": {
     "name": "Français",
@@ -270,24 +370,49 @@
     "features_title": "Plus de contrôle dans une seule application.",
     "features_description": "Choisissez ce que vous téléchargez et la façon de l’enregistrer.",
     "features": [
-      ["Choix du format", "Comparez la qualité, la résolution, les codecs, les fréquences d’images et le HDR disponibles."],
-      ["Téléchargement de playlists", "Parcourez une playlist et sélectionnez les vidéos souhaitées."],
-      ["Audio et sous-titres", "Extrayez l’audio, choisissez les pistes de sous-titres et fusionnez-les avec la vidéo."],
-      ["Plus de contrôle", "Utilisez SponsorBlock, les chapitres, le découpage, le proxy et des options personnalisées."]
+      [
+        "Choix du format",
+        "Comparez la qualité, la résolution, les codecs, les fréquences d’images et le HDR disponibles."
+      ],
+      [
+        "Téléchargement de playlists",
+        "Parcourez une playlist et sélectionnez les vidéos souhaitées."
+      ],
+      [
+        "Audio et sous-titres",
+        "Extrayez l’audio, choisissez les pistes de sous-titres et fusionnez-les avec la vidéo."
+      ],
+      [
+        "Plus de contrôle",
+        "Utilisez SponsorBlock, les chapitres, le découpage, le proxy et des options personnalisées."
+      ]
     ],
     "usage_eyebrow": "Pour commencer",
     "usage_title": "Comment utiliser YTSage",
     "usage_description": "Téléchargez une vidéo ou une playlist en trois étapes simples.",
     "usage_steps": [
-      ["Ajoutez un lien", "Collez le lien d’une vidéo ou d’une playlist d’un site pris en charge, puis cliquez sur Analyser."],
-      ["Choisissez le contenu", "Sélectionnez vidéo ou audio, qualité, sous-titres et options comme SponsorBlock."],
-      ["Téléchargez", "Cliquez sur Télécharger. Les fichiers sont enregistrés par défaut dans Téléchargements."]
+      [
+        "Ajoutez un lien",
+        "Collez le lien d’une vidéo ou d’une playlist d’un site pris en charge, puis cliquez sur Analyser."
+      ],
+      [
+        "Choisissez le contenu",
+        "Sélectionnez vidéo ou audio, qualité, sous-titres et options comme SponsorBlock."
+      ],
+      [
+        "Téléchargez",
+        "Cliquez sur Télécharger. Les fichiers sont enregistrés par défaut dans Téléchargements."
+      ]
     ],
     "download_description": "Découvrez les dernières versions et les options d’installation pour votre plateforme.",
     "download_button": "Voir les versions",
     "footer_tagline": "Open source, pour télécharger des vidéos facilement.",
     "footer_source": "Code source",
-    "footer_issue": "Signaler un problème"
+    "footer_issue": "Signaler un problème",
+    "theme_toggle": "Changer de thème de couleur",
+    "docs_on_this_page": "Sur cette page",
+    "docs_previous": "Précédent",
+    "docs_next": "Suivant"
   },
   "hi": {
     "name": "हिन्दी",
@@ -328,24 +453,49 @@
     "features_title": "एक ऐप में ज़्यादा नियंत्रण।",
     "features_description": "चुनें कि क्या डाउनलोड करना है और उसे कैसे सहेजना है।",
     "features": [
-      ["फ़ॉर्मैट चुनें", "उपलब्ध गुणवत्ता, रिज़ॉल्यूशन, कोडेक, फ़्रेम दर और HDR की तुलना करें।"],
-      ["प्लेलिस्ट डाउनलोड", "प्लेलिस्ट की सामग्री देखें और मनचाहे वीडियो चुनें।"],
-      ["ऑडियो और सबटाइटल", "ऑडियो निकालें, सबटाइटल ट्रैक चुनें और उन्हें वीडियो में जोड़ें।"],
-      ["ज़्यादा नियंत्रण", "SponsorBlock, अध्याय, ट्रिमिंग, प्रॉक्सी और कस्टम विकल्प इस्तेमाल करें।"]
+      [
+        "फ़ॉर्मैट चुनें",
+        "उपलब्ध गुणवत्ता, रिज़ॉल्यूशन, कोडेक, फ़्रेम दर और HDR की तुलना करें।"
+      ],
+      [
+        "प्लेलिस्ट डाउनलोड",
+        "प्लेलिस्ट की सामग्री देखें और मनचाहे वीडियो चुनें।"
+      ],
+      [
+        "ऑडियो और सबटाइटल",
+        "ऑडियो निकालें, सबटाइटल ट्रैक चुनें और उन्हें वीडियो में जोड़ें।"
+      ],
+      [
+        "ज़्यादा नियंत्रण",
+        "SponsorBlock, अध्याय, ट्रिमिंग, प्रॉक्सी और कस्टम विकल्प इस्तेमाल करें।"
+      ]
     ],
     "usage_eyebrow": "शुरुआत करें",
     "usage_title": "YTSage का उपयोग कैसे करें",
     "usage_description": "तीन आसान चरणों में वीडियो या प्लेलिस्ट डाउनलोड करें।",
     "usage_steps": [
-      ["लिंक जोड़ें", "किसी समर्थित साइट से वीडियो या प्लेलिस्ट का लिंक पेस्ट करें और Analyze पर क्लिक करें।"],
-      ["डाउनलोड चुनें", "वीडियो या ऑडियो, गुणवत्ता, सबटाइटल और SponsorBlock जैसे विकल्प चुनें।"],
-      ["डाउनलोड करें", "Download पर क्लिक करें। फ़ाइलें डिफ़ॉल्ट रूप से Downloads फ़ोल्डर में सेव होती हैं।"]
+      [
+        "लिंक जोड़ें",
+        "किसी समर्थित साइट से वीडियो या प्लेलिस्ट का लिंक पेस्ट करें और Analyze पर क्लिक करें।"
+      ],
+      [
+        "डाउनलोड चुनें",
+        "वीडियो या ऑडियो, गुणवत्ता, सबटाइटल और SponsorBlock जैसे विकल्प चुनें।"
+      ],
+      [
+        "डाउनलोड करें",
+        "Download पर क्लिक करें। फ़ाइलें डिफ़ॉल्ट रूप से Downloads फ़ोल्डर में सेव होती हैं।"
+      ]
     ],
     "download_description": "अपने प्लेटफ़ॉर्म के लिए नवीनतम रिलीज़ और इंस्टॉलेशन विकल्प देखें।",
     "download_button": "रिलीज़ देखें",
     "footer_tagline": "ओपन सोर्स, वीडियो डाउनलोड करना आसान बनाए।",
     "footer_source": "सोर्स कोड",
-    "footer_issue": "समस्या की रिपोर्ट करें"
+    "footer_issue": "समस्या की रिपोर्ट करें",
+    "theme_toggle": "रंग थीम बदलें",
+    "docs_on_this_page": "इस पृष्ठ पर",
+    "docs_previous": "पिछला",
+    "docs_next": "अगला"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -386,24 +536,49 @@
     "features_title": "Kontrol lebih lengkap dalam satu aplikasi.",
     "features_description": "Pilih apa yang ingin diunduh dan cara menyimpannya.",
     "features": [
-      ["Pilih format", "Bandingkan kualitas, resolusi, codec, frame rate, dan HDR yang tersedia."],
-      ["Unduh playlist", "Tinjau isi playlist dan pilih video yang ingin disimpan."],
-      ["Audio dan subtitle", "Ekstrak audio, pilih trek subtitle, dan gabungkan subtitle dengan video."],
-      ["Kontrol lebih lanjut", "Gunakan SponsorBlock, bab, pemotongan, proxy, dan opsi khusus."]
+      [
+        "Pilih format",
+        "Bandingkan kualitas, resolusi, codec, frame rate, dan HDR yang tersedia."
+      ],
+      [
+        "Unduh playlist",
+        "Tinjau isi playlist dan pilih video yang ingin disimpan."
+      ],
+      [
+        "Audio dan subtitle",
+        "Ekstrak audio, pilih trek subtitle, dan gabungkan subtitle dengan video."
+      ],
+      [
+        "Kontrol lebih lanjut",
+        "Gunakan SponsorBlock, bab, pemotongan, proxy, dan opsi khusus."
+      ]
     ],
     "usage_eyebrow": "Mulai di sini",
     "usage_title": "Cara menggunakan YTSage",
     "usage_description": "Unduh video atau playlist dalam tiga langkah mudah.",
     "usage_steps": [
-      ["Tambahkan tautan", "Tempel tautan video atau playlist dari situs yang didukung, lalu klik Analisis."],
-      ["Pilih yang ingin diunduh", "Pilih video atau audio, kualitas, subtitle, dan opsi seperti SponsorBlock."],
-      ["Unduh", "Klik Unduh. File tersimpan di folder Downloads secara default."]
+      [
+        "Tambahkan tautan",
+        "Tempel tautan video atau playlist dari situs yang didukung, lalu klik Analisis."
+      ],
+      [
+        "Pilih yang ingin diunduh",
+        "Pilih video atau audio, kualitas, subtitle, dan opsi seperti SponsorBlock."
+      ],
+      [
+        "Unduh",
+        "Klik Unduh. File tersimpan di folder Downloads secara default."
+      ]
     ],
     "download_description": "Lihat rilis terbaru dan opsi instalasi untuk platform Anda.",
     "download_button": "Lihat rilis",
     "footer_tagline": "Sumber terbuka untuk mengunduh video dengan mudah.",
     "footer_source": "Kode sumber",
-    "footer_issue": "Laporkan masalah"
+    "footer_issue": "Laporkan masalah",
+    "theme_toggle": "Ganti tema warna",
+    "docs_on_this_page": "Di halaman ini",
+    "docs_previous": "Sebelumnya",
+    "docs_next": "Berikutnya"
   },
   "it": {
     "name": "Italiano",
@@ -444,24 +619,49 @@
     "features_title": "Più controllo, in un'unica app.",
     "features_description": "Scegli cosa scaricare e come salvarlo.",
     "features": [
-      ["Scelta del formato", "Confronta qualità, risoluzione, codec, frequenza dei fotogrammi e HDR disponibili."],
-      ["Download delle playlist", "Esamina i contenuti di una playlist e seleziona i video desiderati."],
-      ["Audio e sottotitoli", "Estrai l'audio, scegli le tracce dei sottotitoli e uniscile al video."],
-      ["Più controllo", "Usa SponsorBlock, capitoli, ritaglio, proxy e opzioni personalizzate."]
+      [
+        "Scelta del formato",
+        "Confronta qualità, risoluzione, codec, frequenza dei fotogrammi e HDR disponibili."
+      ],
+      [
+        "Download delle playlist",
+        "Esamina i contenuti di una playlist e seleziona i video desiderati."
+      ],
+      [
+        "Audio e sottotitoli",
+        "Estrai l'audio, scegli le tracce dei sottotitoli e uniscile al video."
+      ],
+      [
+        "Più controllo",
+        "Usa SponsorBlock, capitoli, ritaglio, proxy e opzioni personalizzate."
+      ]
     ],
     "usage_eyebrow": "Per iniziare",
     "usage_title": "Come usare YTSage",
     "usage_description": "Scarica un video o una playlist in tre semplici passaggi.",
     "usage_steps": [
-      ["Aggiungi un link", "Incolla il link di un video o di una playlist da un sito supportato e fai clic su Analizza."],
-      ["Scegli cosa scaricare", "Seleziona video o audio, qualità, sottotitoli e opzioni come SponsorBlock."],
-      ["Scarica", "Fai clic su Scarica. Per impostazione predefinita, i file vengono salvati in Download."]
+      [
+        "Aggiungi un link",
+        "Incolla il link di un video o di una playlist da un sito supportato e fai clic su Analizza."
+      ],
+      [
+        "Scegli cosa scaricare",
+        "Seleziona video o audio, qualità, sottotitoli e opzioni come SponsorBlock."
+      ],
+      [
+        "Scarica",
+        "Fai clic su Scarica. Per impostazione predefinita, i file vengono salvati in Download."
+      ]
     ],
     "download_description": "Scopri le ultime versioni e le opzioni di installazione per la tua piattaforma.",
     "download_button": "Vedi le versioni",
     "footer_tagline": "Open source per scaricare video con facilità.",
     "footer_source": "Codice sorgente",
-    "footer_issue": "Segnala un problema"
+    "footer_issue": "Segnala un problema",
+    "theme_toggle": "Cambia tema colore",
+    "docs_on_this_page": "In questa pagina",
+    "docs_previous": "Precedente",
+    "docs_next": "Successivo"
   },
   "ja": {
     "name": "日本語",
@@ -502,24 +702,49 @@
     "features_title": "必要な操作をひとつのアプリで。",
     "features_description": "ダウンロードする内容と保存方法を選べます。",
     "features": [
-      ["形式を選択", "利用可能な画質、解像度、コーデック、フレームレート、HDRを比較できます。"],
-      ["プレイリスト", "プレイリストの内容を確認し、保存する動画を選択できます。"],
-      ["音声と字幕", "音声の抽出、字幕トラックの選択、動画への字幕結合ができます。"],
-      ["細かな設定", "SponsorBlock、チャプター、トリミング、プロキシなどを利用できます。"]
+      [
+        "形式を選択",
+        "利用可能な画質、解像度、コーデック、フレームレート、HDRを比較できます。"
+      ],
+      [
+        "プレイリスト",
+        "プレイリストの内容を確認し、保存する動画を選択できます。"
+      ],
+      [
+        "音声と字幕",
+        "音声の抽出、字幕トラックの選択、動画への字幕結合ができます。"
+      ],
+      [
+        "細かな設定",
+        "SponsorBlock、チャプター、トリミング、プロキシなどを利用できます。"
+      ]
     ],
     "usage_eyebrow": "使い始める",
     "usage_title": "YTSageの使い方",
     "usage_description": "3つの簡単な手順で動画やプレイリストをダウンロードできます。",
     "usage_steps": [
-      ["リンクを追加", "対応サイトの動画またはプレイリストのリンクを貼り付け、「解析」をクリックします。"],
-      ["ダウンロード内容を選択", "動画または音声、画質、字幕、SponsorBlockなどのオプションを選びます。"],
-      ["ダウンロード", "「ダウンロード」をクリックします。ファイルは既定でDownloadsフォルダーに保存されます。"]
+      [
+        "リンクを追加",
+        "対応サイトの動画またはプレイリストのリンクを貼り付け、「解析」をクリックします。"
+      ],
+      [
+        "ダウンロード内容を選択",
+        "動画または音声、画質、字幕、SponsorBlockなどのオプションを選びます。"
+      ],
+      [
+        "ダウンロード",
+        "「ダウンロード」をクリックします。ファイルは既定でDownloadsフォルダーに保存されます。"
+      ]
     ],
     "download_description": "最新リリースと、お使いの環境に合ったインストール方法をご覧ください。",
     "download_button": "リリースを見る",
     "footer_tagline": "オープンソース。動画を簡単にダウンロード。",
     "footer_source": "ソースコード",
-    "footer_issue": "問題を報告"
+    "footer_issue": "問題を報告",
+    "theme_toggle": "カラーテーマを切り替え",
+    "docs_on_this_page": "このページの内容",
+    "docs_previous": "前へ",
+    "docs_next": "次へ"
   },
   "ko": {
     "name": "한국어",
@@ -560,24 +785,49 @@
     "features_title": "하나의 앱에서 더 세밀하게 제어하세요.",
     "features_description": "다운로드할 항목과 저장 방법을 선택할 수 있습니다.",
     "features": [
-      ["형식 선택", "사용 가능한 화질, 해상도, 코덱, 프레임 속도와 HDR을 비교하세요."],
-      ["재생목록 다운로드", "재생목록 내용을 확인하고 원하는 동영상을 선택하세요."],
-      ["오디오 및 자막", "오디오를 추출하고 자막 트랙을 선택해 동영상에 합칠 수 있습니다."],
-      ["세부 설정", "SponsorBlock, 챕터, 구간 자르기, 프록시와 사용자 지정 옵션을 사용하세요."]
+      [
+        "형식 선택",
+        "사용 가능한 화질, 해상도, 코덱, 프레임 속도와 HDR을 비교하세요."
+      ],
+      [
+        "재생목록 다운로드",
+        "재생목록 내용을 확인하고 원하는 동영상을 선택하세요."
+      ],
+      [
+        "오디오 및 자막",
+        "오디오를 추출하고 자막 트랙을 선택해 동영상에 합칠 수 있습니다."
+      ],
+      [
+        "세부 설정",
+        "SponsorBlock, 챕터, 구간 자르기, 프록시와 사용자 지정 옵션을 사용하세요."
+      ]
     ],
     "usage_eyebrow": "시작하기",
     "usage_title": "YTSage 사용 방법",
     "usage_description": "세 단계로 동영상이나 재생목록을 다운로드하세요.",
     "usage_steps": [
-      ["링크 추가", "지원되는 사이트의 동영상 또는 재생목록 링크를 붙여넣고 분석을 클릭하세요."],
-      ["다운로드 선택", "동영상 또는 오디오, 화질, 자막, SponsorBlock 같은 옵션을 선택하세요."],
-      ["다운로드", "다운로드를 클릭하세요. 파일은 기본적으로 Downloads 폴더에 저장됩니다."]
+      [
+        "링크 추가",
+        "지원되는 사이트의 동영상 또는 재생목록 링크를 붙여넣고 분석을 클릭하세요."
+      ],
+      [
+        "다운로드 선택",
+        "동영상 또는 오디오, 화질, 자막, SponsorBlock 같은 옵션을 선택하세요."
+      ],
+      [
+        "다운로드",
+        "다운로드를 클릭하세요. 파일은 기본적으로 Downloads 폴더에 저장됩니다."
+      ]
     ],
     "download_description": "최신 릴리스와 플랫폼별 설치 방법을 확인하세요.",
     "download_button": "릴리스 보기",
     "footer_tagline": "오픈 소스. 동영상 다운로드를 간편하게.",
     "footer_source": "소스 코드",
-    "footer_issue": "문제 신고"
+    "footer_issue": "문제 신고",
+    "theme_toggle": "색상 테마 전환",
+    "docs_on_this_page": "이 페이지의 내용",
+    "docs_previous": "이전",
+    "docs_next": "다음"
   },
   "pl": {
     "name": "Polski",
@@ -618,24 +868,49 @@
     "features_title": "Większa kontrola w jednej aplikacji.",
     "features_description": "Wybierz, co pobrać i jak to zapisać.",
     "features": [
-      ["Wybór formatu", "Porównuj dostępne jakość, rozdzielczość, kodeki, liczbę klatek i HDR."],
-      ["Pobieranie playlist", "Przeglądaj zawartość playlisty i wybieraj potrzebne filmy."],
-      ["Audio i napisy", "Wyodrębniaj audio, wybieraj ścieżki napisów i łącz je z filmem."],
-      ["Więcej ustawień", "Korzystaj ze SponsorBlock, rozdziałów, przycinania, proxy i własnych opcji."]
+      [
+        "Wybór formatu",
+        "Porównuj dostępne jakość, rozdzielczość, kodeki, liczbę klatek i HDR."
+      ],
+      [
+        "Pobieranie playlist",
+        "Przeglądaj zawartość playlisty i wybieraj potrzebne filmy."
+      ],
+      [
+        "Audio i napisy",
+        "Wyodrębniaj audio, wybieraj ścieżki napisów i łącz je z filmem."
+      ],
+      [
+        "Więcej ustawień",
+        "Korzystaj ze SponsorBlock, rozdziałów, przycinania, proxy i własnych opcji."
+      ]
     ],
     "usage_eyebrow": "Pierwsze kroki",
     "usage_title": "Jak używać YTSage",
     "usage_description": "Pobierz film lub playlistę w trzech prostych krokach.",
     "usage_steps": [
-      ["Dodaj link", "Wklej link do filmu lub playlisty z obsługiwanej strony i kliknij Analizuj."],
-      ["Wybierz pliki do pobrania", "Wybierz wideo lub audio, jakość, napisy i opcje, takie jak SponsorBlock."],
-      ["Pobierz", "Kliknij Pobierz. Pliki są domyślnie zapisywane w folderze Pobrane."]
+      [
+        "Dodaj link",
+        "Wklej link do filmu lub playlisty z obsługiwanej strony i kliknij Analizuj."
+      ],
+      [
+        "Wybierz pliki do pobrania",
+        "Wybierz wideo lub audio, jakość, napisy i opcje, takie jak SponsorBlock."
+      ],
+      [
+        "Pobierz",
+        "Kliknij Pobierz. Pliki są domyślnie zapisywane w folderze Pobrane."
+      ]
     ],
     "download_description": "Sprawdź najnowsze wydania i opcje instalacji dla swojej platformy.",
     "download_button": "Zobacz wydania",
     "footer_tagline": "Oprogramowanie open source do łatwego pobierania wideo.",
     "footer_source": "Kod źródłowy",
-    "footer_issue": "Zgłoś problem"
+    "footer_issue": "Zgłoś problem",
+    "theme_toggle": "Przełącz motyw kolorystyczny",
+    "docs_on_this_page": "Na tej stronie",
+    "docs_previous": "Poprzednia",
+    "docs_next": "Następna"
   },
   "pt": {
     "name": "Português",
@@ -676,24 +951,49 @@
     "features_title": "Mais controle em um só aplicativo.",
     "features_description": "Escolha o que baixar e como salvar.",
     "features": [
-      ["Seleção de formato", "Compare qualidade, resolução, codecs, taxa de quadros e HDR disponíveis."],
-      ["Downloads de playlists", "Confira o conteúdo da playlist e selecione os vídeos desejados."],
-      ["Áudio e legendas", "Extraia áudio, escolha faixas de legendas e combine-as com o vídeo."],
-      ["Mais controle", "Use SponsorBlock, capítulos, corte, proxy e opções personalizadas."]
+      [
+        "Seleção de formato",
+        "Compare qualidade, resolução, codecs, taxa de quadros e HDR disponíveis."
+      ],
+      [
+        "Downloads de playlists",
+        "Confira o conteúdo da playlist e selecione os vídeos desejados."
+      ],
+      [
+        "Áudio e legendas",
+        "Extraia áudio, escolha faixas de legendas e combine-as com o vídeo."
+      ],
+      [
+        "Mais controle",
+        "Use SponsorBlock, capítulos, corte, proxy e opções personalizadas."
+      ]
     ],
     "usage_eyebrow": "Primeiros passos",
     "usage_title": "Como usar o YTSage",
     "usage_description": "Baixe um vídeo ou playlist em três passos simples.",
     "usage_steps": [
-      ["Adicione um link", "Cole o link de um vídeo ou playlist de um site compatível e clique em Analisar."],
-      ["Escolha o que baixar", "Selecione vídeo ou áudio, qualidade, legendas e opções como SponsorBlock."],
-      ["Baixe", "Clique em Baixar. Por padrão, os arquivos são salvos na pasta Downloads."]
+      [
+        "Adicione um link",
+        "Cole o link de um vídeo ou playlist de um site compatível e clique em Analisar."
+      ],
+      [
+        "Escolha o que baixar",
+        "Selecione vídeo ou áudio, qualidade, legendas e opções como SponsorBlock."
+      ],
+      [
+        "Baixe",
+        "Clique em Baixar. Por padrão, os arquivos são salvos na pasta Downloads."
+      ]
     ],
     "download_description": "Confira as versões mais recentes e as opções de instalação para sua plataforma.",
     "download_button": "Ver versões",
     "footer_tagline": "Código aberto para baixar vídeos com facilidade.",
     "footer_source": "Código-fonte",
-    "footer_issue": "Relatar um problema"
+    "footer_issue": "Relatar um problema",
+    "theme_toggle": "Alternar tema de cores",
+    "docs_on_this_page": "Nesta página",
+    "docs_previous": "Anterior",
+    "docs_next": "Próxima"
   },
   "ru": {
     "name": "Русский",
@@ -734,24 +1034,49 @@
     "features_title": "Больше контроля в одном приложении.",
     "features_description": "Выбирайте, что загружать и как сохранять.",
     "features": [
-      ["Выбор формата", "Сравнивайте доступные качество, разрешение, кодеки, частоту кадров и HDR."],
-      ["Загрузка плейлистов", "Просматривайте содержимое плейлиста и выбирайте нужные видео."],
-      ["Аудио и субтитры", "Извлекайте аудио, выбирайте дорожки субтитров и объединяйте их с видео."],
-      ["Больше настроек", "Используйте SponsorBlock, главы, обрезку, прокси и собственные параметры."]
+      [
+        "Выбор формата",
+        "Сравнивайте доступные качество, разрешение, кодеки, частоту кадров и HDR."
+      ],
+      [
+        "Загрузка плейлистов",
+        "Просматривайте содержимое плейлиста и выбирайте нужные видео."
+      ],
+      [
+        "Аудио и субтитры",
+        "Извлекайте аудио, выбирайте дорожки субтитров и объединяйте их с видео."
+      ],
+      [
+        "Больше настроек",
+        "Используйте SponsorBlock, главы, обрезку, прокси и собственные параметры."
+      ]
     ],
     "usage_eyebrow": "Начало работы",
     "usage_title": "Как пользоваться YTSage",
     "usage_description": "Загрузите видео или плейлист в три простых шага.",
     "usage_steps": [
-      ["Добавьте ссылку", "Вставьте ссылку на видео или плейлист с поддерживаемого сайта и нажмите «Анализировать»."],
-      ["Выберите загрузку", "Выберите видео или аудио, качество, субтитры и параметры, например SponsorBlock."],
-      ["Загрузите", "Нажмите «Загрузить». По умолчанию файлы сохраняются в папку Downloads."]
+      [
+        "Добавьте ссылку",
+        "Вставьте ссылку на видео или плейлист с поддерживаемого сайта и нажмите «Анализировать»."
+      ],
+      [
+        "Выберите загрузку",
+        "Выберите видео или аудио, качество, субтитры и параметры, например SponsorBlock."
+      ],
+      [
+        "Загрузите",
+        "Нажмите «Загрузить». По умолчанию файлы сохраняются в папку Downloads."
+      ]
     ],
     "download_description": "Посмотрите последние релизы и варианты установки для вашей платформы.",
     "download_button": "Все релизы",
     "footer_tagline": "Открытый исходный код для удобной загрузки видео.",
     "footer_source": "Исходный код",
-    "footer_issue": "Сообщить о проблеме"
+    "footer_issue": "Сообщить о проблеме",
+    "theme_toggle": "Переключить цветовую тему",
+    "docs_on_this_page": "На этой странице",
+    "docs_previous": "Назад",
+    "docs_next": "Далее"
   },
   "tr": {
     "name": "Türkçe",
@@ -792,24 +1117,49 @@
     "features_title": "Tek uygulamada daha fazla kontrol.",
     "features_description": "Ne indireceğinizi ve nasıl kaydedeceğinizi seçin.",
     "features": [
-      ["Biçim seçimi", "Mevcut kaliteyi, çözünürlüğü, kodekleri, kare hızlarını ve HDR'ı karşılaştırın."],
-      ["Oynatma listesi indirme", "Liste içeriğini inceleyip istediğiniz videoları seçin."],
-      ["Ses ve altyazılar", "Sesi çıkarın, altyazı parçalarını seçin ve videoyla birleştirin."],
-      ["Daha fazla kontrol", "SponsorBlock, bölümler, kırpma, proxy ve özel seçenekleri kullanın."]
+      [
+        "Biçim seçimi",
+        "Mevcut kaliteyi, çözünürlüğü, kodekleri, kare hızlarını ve HDR'ı karşılaştırın."
+      ],
+      [
+        "Oynatma listesi indirme",
+        "Liste içeriğini inceleyip istediğiniz videoları seçin."
+      ],
+      [
+        "Ses ve altyazılar",
+        "Sesi çıkarın, altyazı parçalarını seçin ve videoyla birleştirin."
+      ],
+      [
+        "Daha fazla kontrol",
+        "SponsorBlock, bölümler, kırpma, proxy ve özel seçenekleri kullanın."
+      ]
     ],
     "usage_eyebrow": "Başlarken",
     "usage_title": "YTSage nasıl kullanılır?",
     "usage_description": "Üç kolay adımda video veya oynatma listesi indirin.",
     "usage_steps": [
-      ["Bağlantı ekleyin", "Desteklenen bir siteden video veya oynatma listesi bağlantısı yapıştırıp Analiz'e tıklayın."],
-      ["İndirme seçeneklerini belirleyin", "Video veya ses, kalite, altyazı ve SponsorBlock gibi seçenekleri seçin."],
-      ["İndirin", "İndir'e tıklayın. Dosyalar varsayılan olarak Downloads klasörüne kaydedilir."]
+      [
+        "Bağlantı ekleyin",
+        "Desteklenen bir siteden video veya oynatma listesi bağlantısı yapıştırıp Analiz'e tıklayın."
+      ],
+      [
+        "İndirme seçeneklerini belirleyin",
+        "Video veya ses, kalite, altyazı ve SponsorBlock gibi seçenekleri seçin."
+      ],
+      [
+        "İndirin",
+        "İndir'e tıklayın. Dosyalar varsayılan olarak Downloads klasörüne kaydedilir."
+      ]
     ],
     "download_description": "En yeni sürümlere ve platformunuza uygun kurulum seçeneklerine göz atın.",
     "download_button": "Sürümleri görüntüle",
     "footer_tagline": "Açık kaynak, video indirmeyi kolaylaştırır.",
     "footer_source": "Kaynak kodu",
-    "footer_issue": "Sorun bildir"
+    "footer_issue": "Sorun bildir",
+    "theme_toggle": "Renk temasını değiştir",
+    "docs_on_this_page": "Bu sayfada",
+    "docs_previous": "Önceki",
+    "docs_next": "Sonraki"
   },
   "zh": {
     "name": "中文",
@@ -850,24 +1200,49 @@
     "features_title": "一个应用，更多掌控。",
     "features_description": "选择要下载的内容和保存方式。",
     "features": [
-      ["格式选择", "比较可用画质、分辨率、编码格式、帧率和 HDR。"],
-      ["播放列表下载", "查看播放列表内容并选择要下载的视频。"],
-      ["音频和字幕", "提取音频、选择字幕轨道，并将字幕合并到视频中。"],
-      ["更多控制", "使用 SponsorBlock、章节、剪辑、代理和自定义选项。"]
+      [
+        "格式选择",
+        "比较可用画质、分辨率、编码格式、帧率和 HDR。"
+      ],
+      [
+        "播放列表下载",
+        "查看播放列表内容并选择要下载的视频。"
+      ],
+      [
+        "音频和字幕",
+        "提取音频、选择字幕轨道，并将字幕合并到视频中。"
+      ],
+      [
+        "更多控制",
+        "使用 SponsorBlock、章节、剪辑、代理和自定义选项。"
+      ]
     ],
     "usage_eyebrow": "快速上手",
     "usage_title": "如何使用 YTSage",
     "usage_description": "只需三个简单步骤，即可下载视频或播放列表。",
     "usage_steps": [
-      ["粘贴链接", "粘贴来自支持网站的视频或播放列表链接，然后点击“分析”。"],
-      ["选择下载内容", "选择视频或音频、画质、字幕以及 SponsorBlock 等选项。"],
-      ["开始下载", "点击“下载”。文件默认保存到 Downloads 文件夹。"]
+      [
+        "粘贴链接",
+        "粘贴来自支持网站的视频或播放列表链接，然后点击“分析”。"
+      ],
+      [
+        "选择下载内容",
+        "选择视频或音频、画质、字幕以及 SponsorBlock 等选项。"
+      ],
+      [
+        "开始下载",
+        "点击“下载”。文件默认保存到 Downloads 文件夹。"
+      ]
     ],
     "download_description": "查看最新版本以及适用于你平台的安装方式。",
     "download_button": "查看发布版本",
     "footer_tagline": "开源软件，让视频下载更简单。",
     "footer_source": "源代码",
-    "footer_issue": "报告问题"
+    "footer_issue": "报告问题",
+    "theme_toggle": "切换颜色主题",
+    "docs_on_this_page": "本页内容",
+    "docs_previous": "上一页",
+    "docs_next": "下一页"
   },
   "fa": {
     "name": "فارسی",
@@ -908,23 +1283,48 @@
     "features_title": "کنترل بیشتر، در یک برنامه.",
     "features_description": "انتخاب کنید چه چیزی را دانلود و چگونه ذخیره کنید.",
     "features": [
-      ["انتخاب قالب", "کیفیت، وضوح، کدک، نرخ فریم و HDR موجود را مقایسه کنید."],
-      ["دانلود فهرست پخش", "محتوای فهرست پخش را ببینید و ویدیوهای دلخواه را انتخاب کنید."],
-      ["صدا و زیرنویس", "صدا را استخراج کنید، مسیر زیرنویس را انتخاب و آن را با ویدیو ادغام کنید."],
-      ["کنترل بیشتر", "از SponsorBlock، فصل‌ها، برش، پراکسی و گزینه‌های سفارشی استفاده کنید."]
+      [
+        "انتخاب قالب",
+        "کیفیت، وضوح، کدک، نرخ فریم و HDR موجود را مقایسه کنید."
+      ],
+      [
+        "دانلود فهرست پخش",
+        "محتوای فهرست پخش را ببینید و ویدیوهای دلخواه را انتخاب کنید."
+      ],
+      [
+        "صدا و زیرنویس",
+        "صدا را استخراج کنید، مسیر زیرنویس را انتخاب و آن را با ویدیو ادغام کنید."
+      ],
+      [
+        "کنترل بیشتر",
+        "از SponsorBlock، فصل‌ها، برش، پراکسی و گزینه‌های سفارشی استفاده کنید."
+      ]
     ],
     "usage_eyebrow": "شروع کار",
     "usage_title": "نحوه استفاده از YTSage",
     "usage_description": "ویدیو یا فهرست پخش را در سه مرحله ساده دانلود کنید.",
     "usage_steps": [
-      ["افزودن پیوند", "پیوند ویدیو یا فهرست پخش را از یک سایت پشتیبانی‌شده بچسبانید و روی تحلیل کلیک کنید."],
-      ["انتخاب موارد دانلود", "ویدیو یا صدا، کیفیت، زیرنویس و گزینه‌هایی مانند SponsorBlock را انتخاب کنید."],
-      ["دانلود", "روی دانلود کلیک کنید. فایل‌ها به‌طور پیش‌فرض در پوشه Downloads ذخیره می‌شوند."]
+      [
+        "افزودن پیوند",
+        "پیوند ویدیو یا فهرست پخش را از یک سایت پشتیبانی‌شده بچسبانید و روی تحلیل کلیک کنید."
+      ],
+      [
+        "انتخاب موارد دانلود",
+        "ویدیو یا صدا، کیفیت، زیرنویس و گزینه‌هایی مانند SponsorBlock را انتخاب کنید."
+      ],
+      [
+        "دانلود",
+        "روی دانلود کلیک کنید. فایل‌ها به‌طور پیش‌فرض در پوشه Downloads ذخیره می‌شوند."
+      ]
     ],
     "download_description": "آخرین نسخه‌ها و گزینه‌های نصب مناسب پلتفرم خود را ببینید.",
     "download_button": "مشاهده نسخه‌ها",
     "footer_tagline": "متن‌باز برای دانلود آسان ویدیو.",
     "footer_source": "کد منبع",
-    "footer_issue": "گزارش مشکل"
+    "footer_issue": "گزارش مشکل",
+    "theme_toggle": "تغییر تم رنگ",
+    "docs_on_this_page": "در این صفحه",
+    "docs_previous": "قبلی",
+    "docs_next": "بعدی"
   }
 }

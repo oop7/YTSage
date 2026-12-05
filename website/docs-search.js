@@ -5,6 +5,19 @@
   const searchError = document.querySelector("[data-search-error]");
   if (!input || !results || !noResults || !searchError) return;
 
+  const hint = document.querySelector("[data-search-hint]");
+  if (hint) {
+    if (/mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform || "")) {
+      hint.textContent = "\u2318 K";
+    }
+    const syncHint = () => {
+      hint.hidden = input.value !== "" || document.activeElement === input;
+    };
+    input.addEventListener("input", syncHint);
+    input.addEventListener("focus", syncHint);
+    input.addEventListener("blur", syncHint);
+  }
+
   const normalize = (text) =>
     text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
 
