@@ -395,6 +395,8 @@ class PlaylistSelectionDialog(QDialog):
 
             video_index = index + 1  # yt-dlp uses 1-based indexing
             title = entry.get("title", f"Video {video_index}")
+            if title is None:
+                title = f"Video {video_index}"
             
             # Format duration
             duration = entry.get("duration")
