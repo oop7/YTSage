@@ -88,7 +88,16 @@
     "docs_cat_developers": "Developers & Contributing",
     "docs_cat_project": "Project & Legal",
     "docs_installation_intro": "Choose the installation method that best fits your setup. Most users should start with the pre-built desktop installer.",
-    "docs_usage_intro": "Step-by-step guides covering everything from basic video downloads to playlists, audio extraction, and advanced options."
+    "docs_usage_intro": "Step-by-step guides covering everything from basic video downloads to playlists, audio extraction, and advanced options.",
+    "community_title": "Community and support",
+    "community_description": "Follow updates and help keep YTSage maintained.",
+    "telegram_title": "Telegram channel",
+    "telegram_description": "Release news and project updates.",
+    "telegram_button": "Join the channel",
+    "support_title": "Support YTSage",
+    "support_description": "Sponsoring helps cover development time and testing across all platforms.",
+    "support_bank": "Bank transfer or SWIFT: email",
+    "footer_sponsor": "Sponsor"
   },
   "ar": {
     "name": "العربية",
@@ -171,7 +180,16 @@
     "theme_toggle": "تبديل مظهر الألوان",
     "docs_on_this_page": "في هذه الصفحة",
     "docs_previous": "السابق",
-    "docs_next": "التالي"
+    "docs_next": "التالي",
+    "community_title": "المجتمع والدعم",
+    "community_description": "تابع التحديثات وساهم في استمرار صيانة YTSage.",
+    "telegram_title": "قناة تيليجرام",
+    "telegram_description": "أخبار الإصدارات وتحديثات المشروع.",
+    "telegram_button": "انضم إلى القناة",
+    "support_title": "ادعم YTSage",
+    "support_description": "الرعاية تساعد في تغطية وقت التطوير والاختبار على جميع المنصات.",
+    "support_bank": "للتحويل البنكي أو SWIFT راسلنا عبر البريد:",
+    "footer_sponsor": "رعاية"
   },
   "de": {
     "name": "Deutsch",
@@ -254,7 +272,16 @@
     "theme_toggle": "Farbthema wechseln",
     "docs_on_this_page": "Auf dieser Seite",
     "docs_previous": "Zurück",
-    "docs_next": "Weiter"
+    "docs_next": "Weiter",
+    "community_title": "Community und Unterstützung",
+    "community_description": "Bleib auf dem Laufenden und hilf, YTSage zu pflegen.",
+    "telegram_title": "Telegram-Kanal",
+    "telegram_description": "Neuigkeiten zu Releases und Projektupdates.",
+    "telegram_button": "Kanal beitreten",
+    "support_title": "YTSage unterstützen",
+    "support_description": "Sponsoring deckt Entwicklungszeit und Tests auf allen Plattformen.",
+    "support_bank": "Banküberweisung oder SWIFT: E-Mail an",
+    "footer_sponsor": "Sponsern"
   },
   "es": {
     "name": "Español",
@@ -337,7 +364,16 @@
     "theme_toggle": "Cambiar tema de color",
     "docs_on_this_page": "En esta página",
     "docs_previous": "Anterior",
-    "docs_next": "Siguiente"
+    "docs_next": "Siguiente",
+    "community_title": "Comunidad y apoyo",
+    "community_description": "Sigue las novedades y ayuda a mantener YTSage.",
+    "telegram_title": "Canal de Telegram",
+    "telegram_description": "Novedades de versiones y del proyecto.",
+    "telegram_button": "Unirse al canal",
+    "support_title": "Apoya YTSage",
+    "support_description": "El patrocinio ayuda a cubrir el tiempo de desarrollo y las pruebas en todas las plataformas.",
+    "support_bank": "Transferencia bancaria o SWIFT: escribe a",
+    "footer_sponsor": "Patrocinar"
   },
   "fr": {
     "name": "Français",
@@ -420,7 +456,16 @@
     "theme_toggle": "Changer de thème de couleur",
     "docs_on_this_page": "Sur cette page",
     "docs_previous": "Précédent",
-    "docs_next": "Suivant"
+    "docs_next": "Suivant",
+    "community_title": "Communauté et soutien",
+    "community_description": "Suivez les nouveautés et aidez à maintenir YTSage.",
+    "telegram_title": "Chaîne Telegram",
+    "telegram_description": "Nouveautés des versions et du projet.",
+    "telegram_button": "Rejoindre la chaîne",
+    "support_title": "Soutenir YTSage",
+    "support_description": "Le parrainage aide à couvrir le temps de développement et les tests sur toutes les plateformes.",
+    "support_bank": "Virement bancaire ou SWIFT : écrivez à",
+    "footer_sponsor": "Parrainer"
   },
   "hi": {
     "name": "हिन्दी",
@@ -503,7 +548,16 @@
     "theme_toggle": "रंग थीम बदलें",
     "docs_on_this_page": "इस पृष्ठ पर",
     "docs_previous": "पिछला",
-    "docs_next": "अगला"
+    "docs_next": "अगला",
+    "community_title": "समुदाय और सहयोग",
+    "community_description": "अपडेट पाएँ और YTSage के रखरखाव में मदद करें।",
+    "telegram_title": "Telegram चैनल",
+    "telegram_description": "रिलीज़ की खबरें और प्रोजेक्ट अपडेट।",
+    "telegram_button": "चैनल से जुड़ें",
+    "support_title": "YTSage का समर्थन करें",
+    "support_description": "स्पॉन्सरशिप से डेवलपमेंट समय और सभी प्लेटफ़ॉर्म पर टेस्टिंग का खर्च निकलता है।",
+    "support_bank": "बैंक ट्रांसफ़र या SWIFT: ईमेल करें",
+    "footer_sponsor": "स्पॉन्सर"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -586,7 +640,16 @@
     "theme_toggle": "Ganti tema warna",
     "docs_on_this_page": "Di halaman ini",
     "docs_previous": "Sebelumnya",
-    "docs_next": "Berikutnya"
+    "docs_next": "Berikutnya",
+    "community_title": "Komunitas dan dukungan",
+    "community_description": "Ikuti pembaruan dan bantu menjaga YTSage tetap terawat.",
+    "telegram_title": "Channel Telegram",
+    "telegram_description": "Kabar rilis dan pembaruan proyek.",
+    "telegram_button": "Gabung ke channel",
+    "support_title": "Dukung YTSage",
+    "support_description": "Sponsor membantu menutup waktu pengembangan dan pengujian di semua platform.",
+    "support_bank": "Transfer bank atau SWIFT: kirim email ke",
+    "footer_sponsor": "Sponsor"
   },
   "it": {
     "name": "Italiano",
@@ -669,7 +732,16 @@
     "theme_toggle": "Cambia tema colore",
     "docs_on_this_page": "In questa pagina",
     "docs_previous": "Precedente",
-    "docs_next": "Successivo"
+    "docs_next": "Successivo",
+    "community_title": "Community e supporto",
+    "community_description": "Segui gli aggiornamenti e aiuta a mantenere YTSage.",
+    "telegram_title": "Canale Telegram",
+    "telegram_description": "Novità sulle release e aggiornamenti del progetto.",
+    "telegram_button": "Unisciti al canale",
+    "support_title": "Supporta YTSage",
+    "support_description": "Lo sponsor aiuta a coprire il tempo di sviluppo e i test su tutte le piattaforme.",
+    "support_bank": "Bonifico bancario o SWIFT: scrivi a",
+    "footer_sponsor": "Sostieni"
   },
   "ja": {
     "name": "日本語",
@@ -752,7 +824,16 @@
     "theme_toggle": "カラーテーマを切り替え",
     "docs_on_this_page": "このページの内容",
     "docs_previous": "前へ",
-    "docs_next": "次へ"
+    "docs_next": "次へ",
+    "community_title": "コミュニティとサポート",
+    "community_description": "最新情報を受け取り、YTSageの継続的なメンテナンスを支援できます。",
+    "telegram_title": "Telegramチャンネル",
+    "telegram_description": "リリース情報とプロジェクトの更新。",
+    "telegram_button": "チャンネルに参加",
+    "support_title": "YTSageを支援",
+    "support_description": "スポンサーは、開発時間とすべてのプラットフォームでのテストの費用に充てられます。",
+    "support_bank": "銀行振込またはSWIFTはメールでご連絡ください:",
+    "footer_sponsor": "スポンサー"
   },
   "ko": {
     "name": "한국어",
@@ -835,7 +916,16 @@
     "theme_toggle": "색상 테마 전환",
     "docs_on_this_page": "이 페이지의 내용",
     "docs_previous": "이전",
-    "docs_next": "다음"
+    "docs_next": "다음",
+    "community_title": "커뮤니티 및 후원",
+    "community_description": "소식을 받아 보고 YTSage 유지 관리를 도와주세요.",
+    "telegram_title": "Telegram 채널",
+    "telegram_description": "릴리스 소식과 프로젝트 업데이트.",
+    "telegram_button": "채널 참여",
+    "support_title": "YTSage 후원하기",
+    "support_description": "후원은 개발 시간과 모든 플랫폼에서의 테스트 비용에 사용됩니다.",
+    "support_bank": "계좌 이체 또는 SWIFT: 이메일로 문의하세요",
+    "footer_sponsor": "후원"
   },
   "pl": {
     "name": "Polski",
@@ -918,7 +1008,16 @@
     "theme_toggle": "Przełącz motyw kolorystyczny",
     "docs_on_this_page": "Na tej stronie",
     "docs_previous": "Poprzednia",
-    "docs_next": "Następna"
+    "docs_next": "Następna",
+    "community_title": "Społeczność i wsparcie",
+    "community_description": "Śledź nowości i pomóż utrzymać YTSage.",
+    "telegram_title": "Kanał Telegram",
+    "telegram_description": "Nowości o wydaniach i aktualizacje projektu.",
+    "telegram_button": "Dołącz do kanału",
+    "support_title": "Wesprzyj YTSage",
+    "support_description": "Sponsoring pokrywa czas pracy nad rozwojem i testy na wszystkich platformach.",
+    "support_bank": "Przelew bankowy lub SWIFT: napisz na",
+    "footer_sponsor": "Sponsoruj"
   },
   "pt": {
     "name": "Português",
@@ -1001,7 +1100,16 @@
     "theme_toggle": "Alternar tema de cores",
     "docs_on_this_page": "Nesta página",
     "docs_previous": "Anterior",
-    "docs_next": "Próxima"
+    "docs_next": "Próxima",
+    "community_title": "Comunidade e apoio",
+    "community_description": "Acompanhe as novidades e ajude a manter o YTSage.",
+    "telegram_title": "Canal do Telegram",
+    "telegram_description": "Novidades de versões e atualizações do projeto.",
+    "telegram_button": "Entrar no canal",
+    "support_title": "Apoie o YTSage",
+    "support_description": "O patrocínio ajuda a cobrir o tempo de desenvolvimento e os testes em todas as plataformas.",
+    "support_bank": "Transferência bancária ou SWIFT: escreva para",
+    "footer_sponsor": "Patrocinar"
   },
   "ru": {
     "name": "Русский",
@@ -1084,7 +1192,16 @@
     "theme_toggle": "Переключить цветовую тему",
     "docs_on_this_page": "На этой странице",
     "docs_previous": "Назад",
-    "docs_next": "Далее"
+    "docs_next": "Далее",
+    "community_title": "Сообщество и поддержка",
+    "community_description": "Следите за новостями и помогайте развитию YTSage.",
+    "telegram_title": "Канал в Telegram",
+    "telegram_description": "Новости о релизах и обновления проекта.",
+    "telegram_button": "Подписаться на канал",
+    "support_title": "Поддержать YTSage",
+    "support_description": "Спонсорство помогает покрывать время разработки и тестирование на всех платформах.",
+    "support_bank": "Банковский перевод или SWIFT: пишите на",
+    "footer_sponsor": "Спонсировать"
   },
   "tr": {
     "name": "Türkçe",
@@ -1167,7 +1284,16 @@
     "theme_toggle": "Renk temasını değiştir",
     "docs_on_this_page": "Bu sayfada",
     "docs_previous": "Önceki",
-    "docs_next": "Sonraki"
+    "docs_next": "Sonraki",
+    "community_title": "Topluluk ve destek",
+    "community_description": "Güncellemeleri takip edin ve YTSage'in bakımına katkıda bulunun.",
+    "telegram_title": "Telegram kanalı",
+    "telegram_description": "Sürüm haberleri ve proje güncellemeleri.",
+    "telegram_button": "Kanala katıl",
+    "support_title": "YTSage'e destek ol",
+    "support_description": "Sponsorluk, geliştirme süresini ve tüm platformlardaki testleri karşılamaya yardımcı olur.",
+    "support_bank": "Banka havalesi veya SWIFT için e-posta:",
+    "footer_sponsor": "Sponsor ol"
   },
   "zh": {
     "name": "中文",
@@ -1250,7 +1376,16 @@
     "theme_toggle": "切换颜色主题",
     "docs_on_this_page": "本页内容",
     "docs_previous": "上一页",
-    "docs_next": "下一页"
+    "docs_next": "下一页",
+    "community_title": "社区与支持",
+    "community_description": "关注动态，帮助 YTSage 持续维护。",
+    "telegram_title": "Telegram 频道",
+    "telegram_description": "版本动态与项目更新。",
+    "telegram_button": "加入频道",
+    "support_title": "支持 YTSage",
+    "support_description": "赞助有助于覆盖开发时间以及在所有平台上的测试。",
+    "support_bank": "银行转账或 SWIFT：请发送邮件至",
+    "footer_sponsor": "赞助"
   },
   "fa": {
     "name": "فارسی",
@@ -1333,6 +1468,15 @@
     "theme_toggle": "تغییر تم رنگ",
     "docs_on_this_page": "در این صفحه",
     "docs_previous": "قبلی",
-    "docs_next": "بعدی"
+    "docs_next": "بعدی",
+    "community_title": "جامعه و پشتیبانی",
+    "community_description": "از به‌روزرسانی‌ها باخبر شوید و به نگهداری YTSage کمک کنید.",
+    "telegram_title": "کانال تلگرام",
+    "telegram_description": "اخبار نسخه‌ها و به‌روزرسانی‌های پروژه.",
+    "telegram_button": "عضویت در کانال",
+    "support_title": "حمایت از YTSage",
+    "support_description": "حمایت مالی هزینه زمان توسعه و آزمایش روی همه پلتفرم‌ها را پوشش می‌دهد.",
+    "support_bank": "برای حواله بانکی یا SWIFT ایمیل بزنید:",
+    "footer_sponsor": "حمایت"
   }
 }

@@ -512,6 +512,28 @@ code { font-family: var(--font-mono); font-size: 0.86rem; }
 }
 .copy-code-button:hover { border-color: var(--accent); }
 
+/* ---------- Community and support ---------- */
+.community-section { border-top: 1px solid var(--line); }
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+}
+.community-block { padding-top: 28px; border-top: 1px solid var(--line-strong); }
+.community-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+.community-block h3 .icon { color: var(--accent-text); font-size: 1.3rem; }
+.community-block > p { max-width: 46ch; margin-bottom: 20px; color: var(--muted); }
+.community-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.community-block > .community-note { margin: 18px 0 0; color: var(--faint); font-size: 0.88rem; }
+.community-note a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); background: var(--bg-sunken); }
 .footer-content { min-height: 96px; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; padding-block: 24px; }
@@ -764,6 +786,7 @@ html[dir="rtl"] .docs-pager .icon { transform: scaleX(-1); }
   html[dir="rtl"] .usage-step:not(:last-child)::before { inset: 46px 20px 4px auto; }
   .usage-step h3 { padding-top: 8px; }
 
+  .community-grid { grid-template-columns: 1fr; row-gap: 40px; }
   .platform-downloads { grid-template-columns: 1fr; }
   .install-method-grid { grid-template-columns: 1fr; }
 

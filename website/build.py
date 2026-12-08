@@ -86,6 +86,19 @@ REQUIRED_FIELDS = {
     "footer_issue",
 }
 
+# Newer UI strings; locales that lack one fall back to English.
+OPTIONAL_FIELDS = (
+    "community_title",
+    "community_description",
+    "telegram_title",
+    "telegram_description",
+    "telegram_button",
+    "support_title",
+    "support_description",
+    "support_bank",
+    "footer_sponsor",
+)
+
 FEATURE_ICONS = [
     # sliders: format selection
     '<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',
@@ -768,6 +781,8 @@ def main() -> None:
             for key in REQUIRED_FIELDS
             if key not in {"name", "direction"}
         }
+        for key in OPTIONAL_FIELDS:
+            page_values[key] = escape(str(locale.get(key, locales["en"][key])), quote=True)
         page_values.update(
             {
                 "locale": HTML_LANGUAGES[code],
