@@ -96,6 +96,7 @@ jobs:
           --msvc=latest `
           --assume-yes-for-downloads `
           --enable-plugin=pyside6 `
+          --include-qt-plugins=multimedia `
           --windows-console-mode=disable `
           --windows-icon-from-ico=branding/icons/YTSage.ico `
           --output-dir=dist `
@@ -122,6 +123,12 @@ jobs:
         }
         if (-not (Test-Path (Join-Path $compiledDist "assets\Icon\icon.png"))) {
           throw "Nuitka did not include the application icon asset."
+        }
+        if (-not (Test-Path (Join-Path $compiledDist "assets\sound\notification.mp3"))) {
+          throw "Nuitka did not include the notification sound asset."
+        }
+        if (-not (Get-ChildItem $compiledDist -Filter "*.dll" -Recurse | Where-Object { $_.FullName -match '[\\/]multimedia[\\/].+\.dll$' } | Select-Object -First 1)) {
+          throw "Nuitka did not include a Qt Multimedia backend plugin."
         }
         if (-not (Get-ChildItem $compiledDist -Filter "en.json" -Recurse | Select-Object -First 1)) {
           throw "Nuitka did not include the English localization file."
