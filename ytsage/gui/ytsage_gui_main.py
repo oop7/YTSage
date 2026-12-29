@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QApplication,
     QButtonGroup,
     QCheckBox,
+    QComboBox,
     QDialog,
     QFileDialog,
     QHBoxLayout,
@@ -504,6 +505,13 @@ class YTSageApp(QMainWindow, FormatTableMixin, VideoInfoMixin, AnalysisMixin):  
         self.audio_button.setStyleSheet(StyleSheet.FORMAT_TOGGLE_BUTTON)
         self.format_buttons.addButton(self.audio_button)
         self.format_layout.addWidget(self.audio_button)
+
+        # Language filter for the format table (filled after analysis)
+        self.language_filter_combo = QComboBox()
+        self.language_filter_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+        self.language_filter_combo.setVisible(False)
+        self.language_filter_combo.activated.connect(self.on_language_filter_changed)
+        self.format_layout.addWidget(self.language_filter_combo)
 
         # Add Merge Subtitles checkbox (Moved here)
         self.merge_subs_checkbox = QCheckBox(_("main_ui.merge_subtitles"))
@@ -1982,6 +1990,7 @@ class YTSageApp(QMainWindow, FormatTableMixin, VideoInfoMixin, AnalysisMixin):  
             self.format_table,
             self.video_button,
             self.audio_button,
+            self.language_filter_combo,
             self.merge_subs_checkbox,
             self.save_thumbnail_checkbox,
             self.save_description_checkbox,

@@ -1,9 +1,10 @@
 from typing import TYPE_CHECKING, cast
 
-from PySide6.QtCore import QObject, Qt, Signal
+from PySide6.QtCore import QLocale, QObject, Qt, Signal
 from PySide6.QtGui import QColor, QFontMetrics
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QHeaderView, QSizePolicy, QTableWidget, QTableWidgetItem, QWidget
 
+from ..utils.ytsage_config_manager import ConfigManager
 from ..utils.ytsage_localization import _
 
 if TYPE_CHECKING:
@@ -75,6 +76,99 @@ class FormatTableMixin:
             return f"[{lang.strip()}]"
 
         return "N/A"
+
+    @staticmethod
+    def _language_code(format_info: dict) -> str:
+        """Primary language subtag ('en-US' -> 'en'), or '' when untagged."""
+        code = str(format_info.get("language") or "").strip().split("-")[0].lower()
+        return "" if code in ("und", "zxx") else code
+
+    @staticmethod
+    def _language_name(code: str) -> str:
+        locale = QLocale(code)
+        if locale.language() == QLocale.Language.C:
+            return code
+        return f"{QLocale.languageToString(locale.language())} ({code})"
+
+    def _populate_language_filter(self) -> None:
+        """Offer the languages present in the current formats; restore the saved choice."""
+        self = cast("YTSageApp", self)
+        codes = sorted({self._language_code(f) for f in self.all_formats} - {""})
+        saved = ConfigManager.get("format_language_filter") or ""
+
+        all_text = _("formats.all_languages", default="All languages")
+        if saved and saved not in codes:
+            missing = _("formats.language_missing", default="no")
+            all_text = f"{all_text} ({missing} {self._language_name(saved)})"
+
+        combo = self.language_filter_combo
+        combo.blockSignals(True)
+        combo.clear()
+        combo.addItem(all_text, "")
+        for code in codes:
+            combo.addItem(self._language_name(code), code)
+        combo.setCurrentIndex(max(combo.findData(saved), 0))
+        combo.blockSignals(False)
+        combo.setVisible(True)
+
+    def on_language_filter_changed(self) -> None:
+        self = cast("YTSageApp", self)
+        ConfigManager.set("format_language_filter", self.language_filter_combo.currentData() or "")
+        self._audio_pick_overridden = False
+        self.filter_formats()
+
+    def _sync_language_selection(self, language: str) -> None:
+        """Keep ticked rows consistent with the language filter.
+
+        Hidden rows must never stay ticked, or they would be downloaded unseen.
+        With a language chosen, a video without its own audio also gets that
+        language's audio track ticked; otherwise the downloader would fall back
+        to 'bestaudio', which may be another language.
+        """
+        self = cast("YTSageApp", self)
+        rows = list(zip(self.format_checkboxes, self._row_formats))
+
+        # Drop the tick this method added earlier; it is recomputed below.
+        if self._auto_audio is not None:
+            self._auto_audio.setChecked(False)
+            self._auto_audio = None
+
+        if not language:
+            return
+
+        matches = lambda f: self._language_code(f) in ("", language)
+
+        for checkbox, f in rows:
+            if checkbox.is_audio_only and not matches(f):
+                checkbox.setChecked(False)
+
+        video = next((cb for cb, f in rows if cb.isChecked() and not cb.is_audio_only), None)
+        if video is not None and not matches(self._row_formats[self.format_checkboxes.index(video)]):
+            video.setChecked(False)
+            video = next((cb for cb, f in rows if not cb.is_audio_only and matches(f)), None)
+            if video is not None:
+                video.setChecked(True)
+
+        if video is None or video.has_audio or self._audio_pick_overridden:
+            return
+        if any(cb.isChecked() for cb, f in rows if cb.is_audio_only):
+            return
+
+        candidates = [(cb, f) for cb, f in rows if cb.is_audio_only and self._language_code(f) == language]
+        if not candidates:
+            return
+
+        def rank(item):
+            f = item[1]
+            preference = f.get("language_preference")
+            return (
+                "drc" not in str(f.get("format_id", "")).lower(),
+                preference if preference is not None else -1,
+                f.get("abr") or f.get("tbr") or 0,
+            )
+
+        self._auto_audio = max(candidates, key=rank)[0]
+        self._auto_audio.setChecked(True)
 
     def _apply_column_widths(self, header_labels: list[str], is_playlist_mode: bool = False) -> None:
         """Apply responsive column widths to format table."""
@@ -215,6 +309,9 @@ class FormatTableMixin:
         self.format_checkboxes = []
         self.all_formats = []
         self._row_format_type = []  # Track format type per row: 'video' or 'audio'
+        self._row_formats = []  # Format dict per row, for language filtering
+        self._auto_audio = None  # Audio checkbox ticked by the language filter
+        self._audio_pick_overridden = False  # User chose audio rows by hand
         self._table_built = False  # Track if table has been built with current formats
 
         # Set table size policies
@@ -246,15 +343,18 @@ class FormatTableMixin:
             self._build_full_format_table()
             return
 
+        language = self.language_filter_combo.currentData() or ""
+        self._sync_language_selection(language)
+
         # Use row visibility for fast filtering instead of rebuilding table
         show_video = hasattr(self, "video_button") and self.video_button.isChecked()  # type: ignore[reportAttributeAccessIssue]
         show_audio = hasattr(self, "audio_button") and self.audio_button.isChecked()  # type: ignore[reportAttributeAccessIssue]
 
         for row, format_type in enumerate(self._row_format_type):
-            if format_type == "video":
-                self.format_table.setRowHidden(row, not show_video)
-            else:  # audio
-                self.format_table.setRowHidden(row, not show_audio)
+            shown = show_video if format_type == "video" else show_audio
+            # Untagged rows (most video-only streams) stay visible under any language.
+            wrong_language = language and self._language_code(self._row_formats[row]) not in ("", language)
+            self.format_table.setRowHidden(row, not shown or bool(wrong_language))
 
     def _build_full_format_table(self) -> None:
         """Build the complete format table once with all formats."""
@@ -264,6 +364,10 @@ class FormatTableMixin:
         self.format_table.setRowCount(0)
         self.format_checkboxes.clear()
         self._row_format_type.clear()
+        self._row_formats.clear()
+        self._auto_audio = None
+        self._audio_pick_overridden = False
+        self._populate_language_filter()
 
         # Separate and filter formats
         video_formats = [f for f in self.all_formats if f.get("vcodec") != "none"]
@@ -342,6 +446,9 @@ class FormatTableMixin:
         self.format_table.setRowCount(0)
         self.format_checkboxes.clear()
         self._row_format_type.clear()
+        self._row_formats.clear()
+        self._auto_audio = None
+        self.language_filter_combo.setVisible(False)
 
         self.format_table.setColumnCount(6)
         header_labels = [_("formats.select"), _("formats.quality"), _("formats.resolution"), _("formats.fps"), _("formats.hdr"), _("formats.audio")]
@@ -455,6 +562,7 @@ class FormatTableMixin:
             row = self.format_table.rowCount()
             self.format_table.insertRow(row)
             self._row_format_type.append(format_type)
+            self._row_formats.append(f)
 
             # Create checkbox widget
             checkbox = QCheckBox()
@@ -690,6 +798,11 @@ class FormatTableMixin:
             # Audio tracks are independent multi-select toggles: picking one
             # (or several) never touches the chosen video quality, nor any
             # other audio track already picked.
+            self._audio_pick_overridden = True
+            # A hand-picked track replaces the automatic one rather than adding to it.
+            if self._auto_audio is not None and self._auto_audio is not clicked_checkbox:
+                self._auto_audio.setChecked(False)
+            self._auto_audio = None
             return
 
         # Video row: single-select among video rows only - never clears any
@@ -697,6 +810,10 @@ class FormatTableMixin:
         for checkbox in self.format_checkboxes:
             if checkbox != clicked_checkbox and not getattr(checkbox, "is_audio_only", False):
                 checkbox.setChecked(False)
+
+        # A different video row may or may not need a separate audio track.
+        if self._table_built:
+            self._sync_language_selection(self.language_filter_combo.currentData() or "")
 
     def get_selected_format(self):
         self = cast("YTSageApp", self)  # for autocompletion and type inference.

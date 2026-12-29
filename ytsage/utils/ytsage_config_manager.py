@@ -106,6 +106,7 @@ class ConfigManager:
         "audio_normalization": False,
         "default_video_quality": None,
         "default_subtitle_language": None,
+        "format_language_filter": "",
         "preferred_subtitle_format": "default",
         "filename_format": "%(title)s_%(resolution)s_[%(id)s].%(ext)s",
         "download_settings_geometry": None,
